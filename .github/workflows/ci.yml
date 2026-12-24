@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Cek sintaks
+        run: |
+          for f in bara-helper/*.js; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('bara-helper/manifest.json'))"
+      - name: Tes
+        run: node --test tests/*.test.js

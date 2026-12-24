@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Bara Helper",
+  "short_name": "Bara Helper",
+  "version": "1.11.0",
+  "description": "Laporan bookingan harian, live lapangan, pengingat, dan invoice untuk admin Bara Badminton Hall.",
+  "action": {
+    "default_title": "Bara Helper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms",
+    "notifications",
+    "tts",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://barabadminton.com/*",
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://barabadminton.com/admin/reservasi/detail/*"],
+      "js": ["invoice.js", "invoice-content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

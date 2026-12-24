@@ -1,0 +1,9 @@
+# Kunci penandatangan: jangan pernah masuk repo
+*.pem
+*.key
+# Hasil build
+dist/
+*.crx
+*.zip
+.DS_Store
+.claude/
