@@ -115,6 +115,7 @@ Tab **Live Lapangan** menampilkan booking yang berlangsung, sisa waktunya, dan b
 | Beberapa kode booking, satu group ID | Digabung menjadi satu invoice |
 | Jam berurutan di line yang sama | Ditulis sebagai satu rentang |
 | Beberapa tanggal dengan jadwal sama | Digabung dalam satu blok |
+| Hari dan bulan sama | `Minggu, 3, 17, 24, dan 31 Januari 2027` |
 | Semua hari yang sama dalam sebulan | `Setiap hari Rabu, Desember 2026` |
 | Booking dibatalkan | Tidak dihitung |
 

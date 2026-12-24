@@ -80,16 +80,13 @@ const BaraInvoice = (() => {
   )];
 
   /* ---------- text ---------- */
-  const joinDan = (a) => (a.length < 2 ? String(a[0] ?? '') : `${a.slice(0, -1).join(', ')} dan ${a[a.length - 1]}`);
+  // [1] → "1", [1, 2] → "1 dan 2", [1, 2, 3] → "1, 2, dan 3"
+  const joinDan = (a) => (a.length < 3 ? a.join(' dan ') : `${a.slice(0, -1).join(', ')}, dan ${a[a.length - 1]}`);
   const fmtTime = (min) => `${pad(Math.floor(min / 60))}.${pad(min % 60)}`;
   const fmtRange = (r) => `${fmtTime(r.start)}-${fmtTime(r.end)}`;
   const fmtNumber = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
   const fmtHours = (min) => String(Math.round((min / 60) * 100) / 100).replace('.', ',');
   const toDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
-  const longDate = (iso) => {
-    const d = toDate(iso);
-    return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-  };
 
   /* One day → [{ start, end, lines }]: joins consecutive hours, then lines that share the same hours */
   function dayRanges(sessions) {
@@ -108,7 +105,29 @@ const BaraInvoice = (() => {
     return [...ranges.values()].sort((a, b) => a.start - b.start || a.end - b.end);
   }
 
-  /* All Wednesdays of a month → "Setiap hari Rabu, Desember 2026"; otherwise every date is written out */
+  /* Writes the month once per month and the year once per year. The weekday is written once when
+     every date shares it, otherwise per date:
+     "Minggu, 24 dan 31 Januari, 7 Februari 2027", "Sabtu, 2 dan Minggu, 3 Januari 2027" */
+  function compactDates(dates) {
+    const dayName = (iso) => DAYS[toDate(iso).getDay()];
+    const sameDay = dates.every((iso) => dayName(iso) === dayName(dates[0]));
+    const months = [];
+    for (const iso of dates) {
+      const last = months[months.length - 1];
+      if (last && last.key === iso.slice(0, 7)) last.dates.push(iso);
+      else months.push({ key: iso.slice(0, 7), dates: [iso] });
+    }
+    const labels = months.map((m, i) => {
+      const year = m.key.slice(0, 4);
+      const lastOfYear = !months[i + 1] || months[i + 1].key.slice(0, 4) !== year;
+      const days = m.dates.map((iso) => `${sameDay ? '' : `${dayName(iso)}, `}${Number(iso.slice(8))}`);
+      return `${joinDan(days)} ${MONTHS[Number(m.key.slice(5)) - 1]}${lastOfYear ? ` ${year}` : ''}`;
+    });
+    const joined = months.every((m) => m.dates.length === 1) ? joinDan(labels) : labels.join(', ');
+    return sameDay ? `${dayName(dates[0])}, ${joined}` : joined;
+  }
+
+  /* All Wednesdays of a month → "Setiap hari Rabu, Desember 2026"; the remaining dates are listed compactly */
   function dateLabel(dates) {
     const groups = new Map();
     for (const iso of dates) {
@@ -117,6 +136,7 @@ const BaraInvoice = (() => {
       groups.get(key).push(iso);
     }
     const parts = [];
+    const rest = [];
     for (const list of groups.values()) {
       const d = toDate(list[0]);
       const daysInMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
@@ -124,9 +144,11 @@ const BaraInvoice = (() => {
       const occurrences = Math.floor((daysInMonth - first) / 7) + 1;
       if (list.length === occurrences) {
         parts.push({ at: list[0], label: `Setiap hari ${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getFullYear()}` });
-      } else {
-        for (const iso of list) parts.push({ at: iso, label: longDate(iso) });
-      }
+      } else rest.push(...list);
+    }
+    if (rest.length) {
+      rest.sort();
+      parts.push({ at: rest[0], label: compactDates(rest) });
     }
     return joinDan(parts.sort((a, b) => a.at.localeCompare(b.at)).map((p) => p.label));
   }
@@ -176,11 +198,14 @@ const BaraInvoice = (() => {
       'Bookingan atas nama:',
       'Nama: '
     ];
-    [...blocks.values()].forEach((b, i) => {
-      out.push(`Tanggal: ${dateLabel(b.dates)}`);
-      if (i === 0) out.push(`Total jam bermain: ${fmtHours(minutes)} jam`);
-      out.push(...scheduleLines(b.ranges));
-    });
+    const hoursLine = `Total jam bermain: ${fmtHours(minutes)} jam`;
+    if (blocks.size === 1) {
+      const [b] = blocks.values();
+      out.push(`Tanggal: ${dateLabel(b.dates)}`, hoursLine, ...scheduleLines(b.ranges));
+    } else { // several schedules: total hours first, then one paragraph per schedule
+      out.push(hoursLine, '');
+      for (const b of blocks.values()) out.push(`Tanggal: ${dateLabel(b.dates)}`, ...scheduleLines(b.ranges), '');
+    }
     out.push(`Total pembayaran: ${fmtNumber(total)}`, '', 'Jika sudah transfer, mohon dikirim buktinya.', '', 'Terima kasih.');
 
     return {

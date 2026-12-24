@@ -115,6 +115,7 @@ The **Live Lapangan** tab shows the current booking, its remaining time, and the
 | Several booking codes, one group ID | Combined into one invoice |
 | Consecutive hours on the same court | Written as one range |
 | Several dates with the same schedule | Combined into one block |
+| Same weekday and month | `Minggu, 3, 17, 24, dan 31 Januari 2027` |
 | Every occurrence of a weekday in a month | `Setiap hari Rabu, Desember 2026` (every Wednesday) |
 | Cancelled booking | Not counted |
 

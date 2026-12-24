@@ -25,16 +25,20 @@ Atas nama: PEMILIK CONTOH
 
 Bookingan atas nama:
 Nama: 
-Tanggal: Rabu, 2 Desember 2026 dan Rabu, 9 Desember 2026
 Total jam bermain: 17 jam
+
+Tanggal: Rabu, 2 dan 9 Desember 2026
 Jam: 19.00-21.00
 Line: 1 dan 2
-Tanggal: Rabu, 16 Desember 2026 dan Rabu, 23 Desember 2026
+
+Tanggal: Rabu, 16 dan 23 Desember 2026
 Jam: 19.00-21.00 dan 20.00-21.00
 Line: 2 dan 1
+
 Tanggal: Rabu, 30 Desember 2026
 Jam: 19.00-21.00 dan 20.00-21.00
 Line: 1 dan 2
+
 Total pembayaran: 680.000
 
 Jika sudah transfer, mohon dikirim buktinya.
@@ -55,13 +59,40 @@ test('satu bulan penuh ditulis "Setiap hari"', () => {
 
 test('bulan tidak penuh tetap ditulis per tanggal', () => {
   const inv = build([booking(1, ...['07', '21', '28'].map((d) => hours(`2027-01-${d}`, 1, 19, 21)))]);
-  assert.match(inv.text, /^Tanggal: Kamis, 7 Januari 2027, Kamis, 21 Januari 2027 dan Kamis, 28 Januari 2027$/m);
+  assert.match(inv.text, /^Tanggal: Kamis, 7, 21, dan 28 Januari 2027$/m);
+});
+
+test('hari Minggu yang sama, satu tanggal berbeda jadwal', () => {
+  const inv = build([booking(1000000,
+    ...['03', '17', '24', '31'].flatMap((d) => [1, 2].map((l) => hours(`2027-01-${d}`, l, 19, 21))),
+    ...[1, 2, 3].map((l) => hours('2027-01-10', l, 18, 21)))]);
+  assert.equal(body(inv), `Total jam bermain: 25 jam
+
+Tanggal: Minggu, 3, 17, 24, dan 31 Januari 2027
+Jam: 19.00-21.00
+Line: 1 dan 2
+
+Tanggal: Minggu, 10 Januari 2027
+Jam: 18.00-21.00
+Line: 1, 2, dan 3
+
+Total pembayaran: 1.000.000`);
+});
+
+test('tanggal lintas bulan, lintas tahun, dan beda hari', () => {
+  const label = (...dates) => build([booking(1, ...dates.map((d) => hours(d, 1, 19, 20)))]).text.match(/^Tanggal: (.*)$/m)[1];
+  assert.equal(label('2027-01-24', '2027-01-31', '2027-02-07'), 'Minggu, 24 dan 31 Januari, 7 Februari 2027');
+  assert.equal(label('2027-01-31', '2027-02-07'), 'Minggu, 31 Januari dan 7 Februari 2027');
+  assert.equal(label('2026-12-27', '2027-01-03'), 'Minggu, 27 Desember 2026 dan 3 Januari 2027');
+  assert.equal(label('2027-01-02', '2027-01-03'), 'Sabtu, 2 dan Minggu, 3 Januari 2027');
+  assert.equal(label('2026-12-02', '2026-12-09', '2026-12-16', '2026-12-23', '2026-12-30', '2027-01-06'),
+    'Setiap hari Rabu, Desember 2026 dan Rabu, 6 Januari 2027');
 });
 
 test('jam berbeda dengan beberapa line tidak ambigu', () => {
   const inv = build([booking(455000, hours('2026-12-03', 1, 18, 20), hours('2026-12-03', 2, 15, 16),
     hours('2026-12-03', 2, 18, 20), hours('2026-12-03', 3, 18, 20))]);
-  assert.match(inv.text, /Jam: 15\.00-16\.00\nLine: 2\nJam: 18\.00-20\.00\nLine: 1, 2 dan 3\n/);
+  assert.match(inv.text, /Jam: 15\.00-16\.00\nLine: 2\nJam: 18\.00-20\.00\nLine: 1, 2, dan 3\n/);
 });
 
 test('booking batal tidak dihitung; semua batal = error', () => {

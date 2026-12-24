@@ -150,11 +150,19 @@
     d.el.showModal();
   }
 
-  /* ---------- button: uses the site's own button classes ---------- */
+  /* ---------- button: the site's own button classes, in black ---------- */
   const button = document.createElement('button');
   button.id = BUTTON_ID;
   button.type = 'button';
   button.className = editLink.className;
+  // Black background, white text. Bootstrap reads these for the normal, hover, active, and disabled states
+  const colors = { color: '#fff', bg: '#0A0A0A', 'border-color': '#0A0A0A' };
+  for (const state of ['', 'hover-', 'active-', 'disabled-']) {
+    for (const [name, value] of Object.entries(colors)) {
+      const lighter = value !== '#fff' && (state === 'hover-' || state === 'active-');
+      button.style.setProperty(`--bs-btn-${state}${name}`, lighter ? '#2B2B2B' : value);
+    }
+  }
   const icon = document.createElement('i');
   icon.className = 'bi bi-receipt me-1';
   const label = document.createElement('span');
