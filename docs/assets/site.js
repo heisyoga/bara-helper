@@ -1,11 +1,14 @@
 'use strict';
 const en = document.documentElement.lang === 'en';
 
-/* Tautan unduhan langsung ke .zip rilis terbaru. Tanpa jaringan, tautan tetap menuju halaman Releases. */
+/* Tautan unduhan langsung ke .zip dan .crx rilis terbaru. Tanpa jaringan, tautan tetap menuju halaman Releases. */
 fetch('https://api.github.com/repos/heisyoga/bara-helper/releases/latest').then((r) => (r.ok ? r.json() : null)).then((rel) => {
-  const zip = rel && (rel.assets || []).find((a) => a.name.endsWith('.zip'));
-  if (!zip || !zip.browser_download_url.startsWith('https://github.com/heisyoga/bara-helper/')) return;
-  document.querySelectorAll('[data-zip]').forEach((a) => { a.href = zip.browser_download_url; });
+  if (!rel) return;
+  for (const type of ['zip', 'crx']) {
+    const file = (rel.assets || []).find((a) => a.name.endsWith(`.${type}`));
+    if (!file || !file.browser_download_url.startsWith('https://github.com/heisyoga/bara-helper/')) continue;
+    document.querySelectorAll(`[data-${type}]`).forEach((a) => { a.href = file.browser_download_url; });
+  }
   document.querySelectorAll('[data-version]').forEach((p) => { p.textContent = `${en ? 'Version' : 'Versi'} ${rel.tag_name.replace(/^v/, '')}`; });
 }).catch(() => {});
 

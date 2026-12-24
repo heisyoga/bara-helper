@@ -67,7 +67,7 @@ Bara Helper reads the schedule from the admin panel and turns it into text that 
 3. Click **Load unpacked** and choose that folder.
 
 > [!TIP]
-> A `.crx` file is also available. Drag it onto `chrome://extensions` to install it. Many Chromium browsers reject `.crx` files from outside the Web Store. If yours does, use the `.zip`.
+> A `.crx` file is also available for Helium. First set `chrome://flags/#extension-mime-request-handling` to **Always prompt for install**. Without it, the browser shows `CRX_REQUIRED_PROOF_MISSING`. Google Chrome rejects `.crx` files from outside the Web Store, so use the `.zip`. See [download options](https://heisyoga.github.io/bara-helper/en/#unduh).
 
 ### Update the extension
 

@@ -76,9 +76,15 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 .private dt { font-size: 21px; font-weight: 600; line-height: 1.25; }
 .private dd { margin: 8px 0 0; color: #B4B4BB; }
 
-.steps { max-width: 620px; margin: 40px auto 40px; padding: 0; list-style: none; counter-reset: s; text-align: left; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; padding: 18px 0; border-top: 1px solid var(--line); font-size: 19px; }
-.steps li::before { content: counter(s); font-weight: 600; color: var(--action); }
+.choose { display: grid; grid-template-columns: 1fr 1fr; max-width: 940px; margin: 0 auto 36px; text-align: left; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.choose > section { padding: 36px 44px 40px 0; }
+.choose > section + section { padding: 36px 0 40px 44px; border-left: 1px solid var(--line); }
+.choose h3 { font-size: 40px; line-height: 1; letter-spacing: -.02em; }
+.choose p { margin: 12px 0 22px; color: var(--soft); }
+.choose ol { margin: 26px 0 0; padding-left: 22px; }
+.choose ol + .pill { margin-top: 26px; }
+.choose li + li { margin-top: 10px; }
+.choose code { padding: 1px 5px; border-radius: 4px; background: var(--fog); font-size: 14px; overflow-wrap: anywhere; user-select: all; }
 
 /* panduan */
 .doc { max-width: 1040px; margin: 0 auto; padding: 0 22px 100px; display: grid; grid-template-columns: 210px minmax(0, 700px); gap: 64px; }
@@ -120,6 +126,9 @@ footer a { color: var(--ink); }
   .pair, .update { grid-template-columns: 1fr; }
   .update { gap: 40px; }
   .update img { justify-self: start; }
+  .choose { grid-template-columns: 1fr; }
+  .choose > section { padding: 28px 0 32px; }
+  .choose > section + section { padding: 28px 0 32px; border-left: 0; border-top: 1px solid var(--line); }
   .private dl { grid-template-columns: 1fr; gap: 28px; }
   .doc { display: block; }
   .toc { display: none; }

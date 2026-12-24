@@ -23,7 +23,7 @@
   <a href="panduan.html" aria-current="page">Panduan</a>
   <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.md">Arsitektur</a>
   <a href="en/guide.html" lang="en" hreflang="en">English</a>
-  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Unduh</a>
+  <a class="pill" href="./#unduh">Unduh</a>
 </nav></header>
 <main id="isi">
 <div class="doc">
@@ -36,12 +36,16 @@
 <h2 id="memasang">Memasang extension</h2>
 <ol><li>Unduh <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>berkas .zip terbaru</a>, lalu ekstrak ke folder tetap.</li><li>Buka <code>chrome://extensions</code> dan aktifkan <b>Developer mode</b>.</li><li>Klik <b>Load unpacked</b>, lalu pilih folder tadi.</li></ol>
 <p>Bara Helper berjalan di Chrome, Helium, dan browser Chromium lain. Anda memerlukan akun admin barabadminton.com.</p>
-<div class="note"><strong>Berkas .crx</strong>Berkas ini juga tersedia di Releases. Seret ke <code>chrome://extensions</code> untuk memasangnya. Banyak browser Chromium menolak .crx dari luar Web Store. Kalau ditolak, pakai .zip.</div>
+<h3>Memasang lewat .crx di Helium</h3>
+<ol><li>Buka <code>chrome://flags/#extension-mime-request-handling</code>, lalu pilih <b>Always prompt for install</b>.</li><li>Mulai ulang Helium.</li><li>Unduh <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-crx>berkas .crx terbaru</a>, lalu setujui pemasangannya.</li></ol>
+<div class="note"><strong>Setelan ini berlaku untuk semua situs</strong>Setujui pemasangan hanya kalau Anda sendiri yang mengunduhnya.</div>
+<div class="note"><strong>Pindah dari .zip ke .crx</strong>Browser menganggapnya extension yang berbeda. Isi ulang pengaturan di yang baru, lalu hapus yang lama supaya pengingat tidak berbunyi dua kali.</div>
 
 <h2 id="memperbarui">Memperbarui extension</h2>
 <p>Bara Helper mengecek versi baru tiap 6 jam. Kalau ada, Anda mendapat satu notifikasi dan pemberitahuan di bagian atas popup.</p>
 <ol><li>Buka <b>Pengaturan</b> &gt; <b>Pembaruan</b>, lalu klik <b>Unduh</b>.</li><li>Ekstrak berkas .zip, lalu timpa isi folder extension yang lama.</li><li>Klik <b>Muat Ulang Extension</b>.</li><li>Muat ulang tab admin yang masih terbuka.</li></ol>
 <figure class="narrow"><img src="images/pembaruan.png" width="744" height="577" loading="lazy" alt="Kartu Pembaruan di tab Pengaturan"></figure>
+<p>Kalau Anda memasang lewat .crx, cukup klik <b>Unduh</b>, lalu setujui pemasangannya.</p>
 <p>Untuk mengecek saat itu juga, klik <b>Cek Pembaruan</b>.</p>
 <div class="note"><strong>Pakai folder yang sama</strong>Folder yang berbeda dianggap extension baru, sehingga pengaturan harus diisi ulang.</div>
 <div class="note"><strong>Dari versi 1.11.0 atau lebih lama</strong>Pengecek versi baru ada mulai 1.12.0. Timpa foldernya sekali secara manual, lalu klik Reload di <code>chrome://extensions</code>.</div>
@@ -75,6 +79,7 @@
 <p>Penjelasan teknisnya ada di <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.md#keamanan">Arsitektur</a>.</p>
 
 <h2 id="masalah">Mengatasi masalah</h2>
+<h3>Muncul CRX_REQUIRED_PROOF_MISSING</h3><p>Browser menolak .crx karena tidak berasal dari Chrome Web Store. Berkasnya tidak rusak. Di Helium, ubah <code>chrome://flags/#extension-mime-request-handling</code> menjadi <b>Always prompt for install</b>, mulai ulang, lalu unduh lagi. Di Google Chrome, pakai .zip.</p>
 <h3>Tombol Buat Invoice tidak muncul</h3><p>Muat ulang tab admin. Tab yang sudah terbuka sebelum extension dipasang atau diperbarui belum memuat tombolnya.</p>
 <h3>Muncul “Rekening belum diisi”</h3><p>Isi nomor dan nama pemilik di <b>Pengaturan</b> &gt; <b>Rekening Invoice</b>.</p>
 <h3>Versi tidak berubah setelah diperbarui</h3><p>Pastikan berkas baru menimpa folder yang dipakai extension, bukan masuk ke subfolder di dalamnya. Lalu klik <b>Muat Ulang Extension</b>.</p>

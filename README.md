@@ -67,7 +67,7 @@ Bara Helper membaca jadwal dari panel admin, lalu mengubahnya menjadi teks yang 
 3. Klik **Load unpacked**, lalu pilih folder tadi.
 
 > [!TIP]
-> Berkas `.crx` juga tersedia. Seret ke `chrome://extensions` untuk memasangnya. Banyak browser Chromium menolak `.crx` dari luar Web Store. Kalau ditolak, pakai `.zip`.
+> Berkas `.crx` juga tersedia untuk Helium. Ubah dulu `chrome://flags/#extension-mime-request-handling` menjadi **Always prompt for install**. Tanpa itu, browser menampilkan `CRX_REQUIRED_PROOF_MISSING`. Google Chrome menolak `.crx` dari luar Web Store, jadi pakai `.zip`. Lihat [pilihan unduhan](https://heisyoga.github.io/bara-helper/#unduh).
 
 ### Memperbarui extension
 

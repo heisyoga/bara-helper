@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bara Helper",
   "short_name": "Bara Helper",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "description": "Laporan bookingan harian, live lapangan, pengingat, dan invoice untuk admin Bara Badminton Hall.",
   "action": {
     "default_title": "Bara Helper",

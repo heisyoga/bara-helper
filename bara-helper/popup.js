@@ -532,7 +532,7 @@ async function renderUpdate(info) {
   updateUrl = (unpacked ? info.zip : info.crx) || info.page;
   const steps = unpacked
     ? ['Unduh berkas .zip, lalu ekstrak.', 'Timpa isi folder extension yang lama dengan isi yang baru.', 'Klik Muat Ulang Extension.']
-    : ['Unduh berkas .crx.', 'Buka chrome://extensions.', 'Seret berkas tadi ke halaman itu.'];
+    : ['Klik Unduh.', 'Setujui pemasangan yang muncul.', 'Muat ulang tab admin yang masih terbuka.'];
   els.updateList.replaceChildren(...steps.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
   els.updateReload.hidden = !unpacked;
 }

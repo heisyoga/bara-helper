@@ -23,13 +23,13 @@
   <a href="guide.html">Guide</a>
   <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>
   <a href="../" lang="id" hreflang="id">Indonesia</a>
-  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download</a>
+  <a class="pill" href="#unduh">Download</a>
 </nav></header>
 <main id="isi">
 <section class="hero">
   <h1>Every court,<br>at a glance.</h1>
   <p class="lead">Bara Helper watches the courts, writes the daily report, and prepares invoices straight from the Bara Badminton Hall admin panel.</p>
-  <div class="actions"><a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download Bara Helper</a><a href="guide.html">Read the guide</a></div>
+  <div class="actions"><a class="pill" href="#unduh">Download Bara Helper</a><a href="guide.html">Read the guide</a></div>
   <p class="version" data-version></p>
   <div class="hall">
     <div class="courts">
@@ -92,14 +92,32 @@
   </dl>
 </div></section>
 
-<section class="act end">
-  <h2>Install in three steps</h2>
-  <ol class="steps">
-    <li>Download the .zip file and extract it to a permanent folder.</li>
-    <li>Open chrome://extensions and turn on Developer mode.</li>
-    <li>Click Load unpacked and choose that folder.</li>
-  </ol>
-  <div class="actions"><a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download Bara Helper</a><a href="guide.html#memasang">Installation guide</a></div>
+<section class="act end" id="unduh">
+  <h2>Choose your download</h2>
+  <p class="lead">Both contain the same extension. Only the installation differs.</p>
+  <div class="choose">
+    <section>
+      <h3>.zip</h3>
+      <p>For Chrome, Helium, and every Chromium browser.</p>
+      <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download .zip</a>
+      <ol>
+        <li>Extract it to a permanent folder.</li>
+        <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+        <li>Click Load unpacked and choose that folder.</li>
+      </ol>
+    </section>
+    <section>
+      <h3>.crx</h3>
+      <p>For Helium. Set up the browser once before you download.</p>
+      <ol>
+        <li>Open <code>chrome://flags/#extension-mime-request-handling</code> and choose <b>Always prompt for install</b>.</li>
+        <li>Relaunch Helium.</li>
+        <li>Click Download .crx and approve the installation.</li>
+      </ol>
+      <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-crx>Download .crx</a>
+    </section>
+  </div>
+  <p class="hint">Seeing CRX_REQUIRED_PROOF_MISSING? The browser rejects .crx files from outside the Web Store. <a href="guide.html#masalah">How to fix it</a></p>
 </section>
 </main>
 <footer><div>

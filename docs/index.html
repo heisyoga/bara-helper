@@ -23,13 +23,13 @@
   <a href="panduan.html">Panduan</a>
   <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.md">Arsitektur</a>
   <a href="en/" lang="en" hreflang="en">English</a>
-  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Unduh</a>
+  <a class="pill" href="#unduh">Unduh</a>
 </nav></header>
 <main id="isi">
 <section class="hero">
   <h1>Semua lapangan,<br>sekali lihat.</h1>
   <p class="lead">Bara Helper memantau lapangan, menulis laporan, dan menyusun invoice langsung dari panel admin Bara Badminton Hall.</p>
-  <div class="actions"><a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Unduh Bara Helper</a><a href="panduan.html">Baca panduan</a></div>
+  <div class="actions"><a class="pill" href="#unduh">Unduh Bara Helper</a><a href="panduan.html">Baca panduan</a></div>
   <p class="version" data-version></p>
   <div class="hall">
     <div class="courts">
@@ -92,14 +92,32 @@
   </dl>
 </div></section>
 
-<section class="act end">
-  <h2>Pasang dalam tiga langkah</h2>
-  <ol class="steps">
-    <li>Unduh berkas .zip, lalu ekstrak ke folder tetap.</li>
-    <li>Buka chrome://extensions, lalu aktifkan Developer mode.</li>
-    <li>Klik Load unpacked, lalu pilih folder tadi.</li>
-  </ol>
-  <div class="actions"><a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Unduh Bara Helper</a><a href="panduan.html#memasang">Panduan memasang</a></div>
+<section class="act end" id="unduh">
+  <h2>Pilih berkas unduhan</h2>
+  <p class="lead">Isinya sama. Bedanya hanya cara memasang.</p>
+  <div class="choose">
+    <section>
+      <h3>.zip</h3>
+      <p>Untuk Chrome, Helium, dan semua browser Chromium.</p>
+      <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Unduh .zip</a>
+      <ol>
+        <li>Ekstrak ke folder tetap.</li>
+        <li>Buka <code>chrome://extensions</code>, lalu aktifkan Developer mode.</li>
+        <li>Klik Load unpacked, lalu pilih folder tadi.</li>
+      </ol>
+    </section>
+    <section>
+      <h3>.crx</h3>
+      <p>Untuk Helium. Siapkan browser sekali sebelum mengunduh.</p>
+      <ol>
+        <li>Buka <code>chrome://flags/#extension-mime-request-handling</code>, lalu pilih <b>Always prompt for install</b>.</li>
+        <li>Mulai ulang Helium.</li>
+        <li>Klik Unduh .crx, lalu setujui pemasangan.</li>
+      </ol>
+      <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-crx>Unduh .crx</a>
+    </section>
+  </div>
+  <p class="hint">Muncul CRX_REQUIRED_PROOF_MISSING? Browser menolak .crx dari luar Web Store. <a href="panduan.html#masalah">Cara mengatasinya</a></p>
 </section>
 </main>
 <footer><div>

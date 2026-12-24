@@ -23,7 +23,7 @@
   <a href="guide.html" aria-current="page">Guide</a>
   <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>
   <a href="../panduan.html" lang="id" hreflang="id">Indonesia</a>
-  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download</a>
+  <a class="pill" href="./#unduh">Download</a>
 </nav></header>
 <main id="isi">
 <div class="doc">
@@ -36,12 +36,16 @@
 <h2 id="memasang">Install the extension</h2>
 <ol><li>Download the <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>latest .zip file</a> and extract it to a permanent folder.</li><li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose that folder.</li></ol>
 <p>Bara Helper runs in Chrome, Helium, and other Chromium browsers. You need a barabadminton.com admin account. The extension interface is in Indonesian.</p>
-<div class="note"><strong>The .crx file</strong>It is also available in Releases. Drag it onto <code>chrome://extensions</code> to install it. Many Chromium browsers reject .crx files from outside the Web Store. If yours does, use the .zip.</div>
+<h3>Install the .crx in Helium</h3>
+<ol><li>Open <code>chrome://flags/#extension-mime-request-handling</code> and choose <b>Always prompt for install</b>.</li><li>Relaunch Helium.</li><li>Download the <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-crx>latest .crx file</a> and approve the installation.</li></ol>
+<div class="note"><strong>This setting applies to every site</strong>Approve an installation only if you started the download yourself.</div>
+<div class="note"><strong>Moving from .zip to .crx</strong>The browser treats it as a different extension. Enter your settings again in the new one, then remove the old one so reminders don’t play twice.</div>
 
 <h2 id="memperbarui">Update the extension</h2>
 <p>Bara Helper checks for a new version every 6 hours. When there is one, you get a single notification and a notice at the top of the popup.</p>
 <ol><li>Open <b>Pengaturan</b> (Settings) &gt; <b>Pembaruan</b> (Updates), then click <b>Unduh</b> (Download).</li><li>Extract the .zip file and overwrite the contents of the old extension folder.</li><li>Click <b>Muat Ulang Extension</b> (Reload Extension).</li><li>Reload any admin tabs that are still open.</li></ol>
 <figure class="narrow"><img src="../images/pembaruan.png" width="744" height="577" loading="lazy" alt="Update card in the Settings tab"></figure>
+<p>If you installed the .crx, just click <b>Unduh</b> and approve the installation.</p>
 <p>To check right away, click <b>Cek Pembaruan</b> (Check for Updates).</p>
 <div class="note"><strong>Use the same folder</strong>A different folder counts as a new extension, so you would have to enter your settings again.</div>
 <div class="note"><strong>From version 1.11.0 or earlier</strong>The update checker starts with 1.12.0. Overwrite the folder manually once, then click Reload in <code>chrome://extensions</code>.</div>
@@ -75,6 +79,7 @@
 <p>For technical details, see <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>.</p>
 
 <h2 id="masalah">Troubleshooting</h2>
+<h3>You see CRX_REQUIRED_PROOF_MISSING</h3><p>The browser rejects the .crx because it isn’t from the Chrome Web Store. The file isn’t damaged. In Helium, set <code>chrome://flags/#extension-mime-request-handling</code> to <b>Always prompt for install</b>, relaunch, and download again. In Google Chrome, use the .zip.</p>
 <h3>The Buat Invoice button is missing</h3><p>Reload the admin tab. Tabs that were open before you installed or updated the extension don’t have the button yet.</p>
 <h3>You see “Rekening belum diisi”</h3><p>No bank account is saved. Enter the number and holder in <b>Pengaturan</b> &gt; <b>Rekening Invoice</b>.</p>
 <h3>The version doesn’t change after an update</h3><p>Make sure the new files overwrote the folder the extension uses, rather than landing in a subfolder. Then click <b>Muat Ulang Extension</b>.</p>
