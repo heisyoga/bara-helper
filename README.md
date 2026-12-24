@@ -74,12 +74,14 @@ Bara Helper membaca jadwal dari panel admin, lalu mengubahnya menjadi teks yang 
 Mulai versi 1.12.0, Bara Helper mengecek rilis baru tiap 6 jam. Kalau ada, notifikasi dan pemberitahuan di popup akan muncul.
 
 1. Buka **Pengaturan** > **Pembaruan**, lalu klik **Unduh**.
-2. Ekstrak berkas `.zip`, lalu timpa isi folder extension yang lama.
-3. Klik **Muat Ulang Extension**.
+2. Ekstrak berkas `.zip` ke folder tetap.
+3. Klik **Buka Extensions**, lalu **Load unpacked**.
+4. Pilih folder yang baru. Versi lama otomatis diganti dan pengaturan tetap tersimpan.
 
 <img src="docs/images/pembaruan.png" width="400" alt="Kartu Pembaruan dengan versi baru dan langkah memasangnya">
 
-Pakai folder yang sama. Folder yang berbeda dianggap extension baru, sehingga pengaturan harus diisi ulang. Dari versi 1.11.0 atau lebih lama, timpa foldernya, lalu klik **Reload** di `chrome://extensions`.
+> [!IMPORTANT]
+> Dari versi 1.12.2 atau lebih lama lewat `.zip`, hapus dulu Bara Helper yang lama di `chrome://extensions`, pasang versi baru, lalu isi ulang pengaturan. Ini hanya perlu sekali.
 
 ## Membuat laporan
 

@@ -31,7 +31,7 @@ const els = {
   updateBanner: $('updateBanner'), updateBannerText: $('updateBannerText'), updateOpen: $('updateOpen'),
   updateCard: $('updateCard'), updateVersion: $('updateVersion'), updateState: $('updateState'),
   updateSteps: $('updateSteps'), updateList: $('updateList'), updateDownload: $('updateDownload'),
-  updateReload: $('updateReload'), updateCheck: $('updateCheck'),
+  updatePage: $('updatePage'), updateCheck: $('updateCheck'),
   waBtn: $('waBtn'), remindEnabled: $('remindEnabled'), remindMinutes: $('remindMinutes'),
   voiceEnabled: $('voiceEnabled'), badgeEnabled: $('badgeEnabled'),
   startEnabled: $('startEnabled'), startMinutes: $('startMinutes'),
@@ -527,14 +527,14 @@ async function renderUpdate(info) {
     : available ? `Versi ${info.latest} tersedia.` : 'Sudah versi terbaru.';
   if (!available) return;
   els.updateBannerText.textContent = `Versi ${info.latest} tersedia`;
-  // "development" = Load unpacked: the folder can be overwritten and reloaded from here
+  // "development" = Load unpacked. The manifest key fixes the ID, so any new folder replaces the old version
   const unpacked = (await chrome.management.getSelf()).installType === 'development';
   updateUrl = (unpacked ? info.zip : info.crx) || info.page;
   const steps = unpacked
-    ? ['Unduh berkas .zip, lalu ekstrak.', 'Timpa isi folder extension yang lama dengan isi yang baru.', 'Klik Muat Ulang Extension.']
+    ? ['Unduh berkas .zip, lalu ekstrak ke folder tetap.', 'Klik Buka Extensions, lalu Load unpacked.', 'Pilih folder yang baru. Versi lama otomatis diganti.']
     : ['Klik Unduh.', 'Setujui pemasangan yang muncul.', 'Muat ulang tab admin yang masih terbuka.'];
   els.updateList.replaceChildren(...steps.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
-  els.updateReload.hidden = !unpacked;
+  els.updatePage.hidden = !unpacked;
 }
 async function checkUpdateNow() {
   els.updateCheck.disabled = true;
@@ -694,7 +694,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   els.updateCheck.addEventListener('click', checkUpdateNow);
   els.updateDownload.addEventListener('click', () => chrome.tabs.create({ url: updateUrl }));
-  els.updateReload.addEventListener('click', () => chrome.runtime.reload());
+  els.updatePage.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions' }));
   els.updateOpen.addEventListener('click', () => { switchView('settings'); els.updateCard.scrollIntoView({ block: 'start' }); });
   checkForUpdate().then(renderUpdate).catch(() => {});
   els.refreshBtn.addEventListener('click', () => loadLive(false));

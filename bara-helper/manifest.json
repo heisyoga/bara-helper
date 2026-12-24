@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "Bara Helper",
   "short_name": "Bara Helper",
-  "version": "1.12.2",
+  "version": "1.12.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtZHNMMYjikkozkqfadiJevoQ/DCXUIwCZyEYPEBs4N16s0wTZvEDV+7QMPVZ360A2BKZuQmyD6HNKXMv+1avPJMA0qhE8r0hX2e17TtKs6ey3tR0CXfEQh7xulnPI+oak0l1Hil0+KTKbnQPexUxF4xzlo2PbilI2NueXSeyH/D9AFIuDdigjqE/y12x4Whu+ZeQ/b03A0lBP2EfgsGsfrdMjmoPtAy1R18FxivKVNmp6Ux6xd5pzIG1BqzoSw7L0/JXT71z344Si+R4mfaS8IhxLkou613MhvoX28GWT4aqPyj3IyLKbl4Pz5SgpqNcr31V5jWYdwg0WDSVl9QyYQIDAQAB",
   "description": "Laporan bookingan harian, live lapangan, pengingat, dan invoice untuk admin Bara Badminton Hall.",
   "action": {
     "default_title": "Bara Helper",

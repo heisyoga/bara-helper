@@ -74,12 +74,14 @@ Bara Helper reads the schedule from the admin panel and turns it into text that 
 Starting with version 1.12.0, Bara Helper checks for a new release every 6 hours. When there is one, you get a notification and a notice in the popup.
 
 1. Open **Pengaturan** (Settings) > **Pembaruan** (Updates), then click **Unduh** (Download).
-2. Extract the `.zip` file and overwrite the contents of the old extension folder.
-3. Click **Muat Ulang Extension** (Reload Extension).
+2. Extract the `.zip` file to a permanent folder.
+3. Click **Buka Extensions** (Open Extensions), then **Load unpacked**.
+4. Choose the new folder. It replaces the old version and keeps your settings.
 
 <img src="docs/images/pembaruan.png" width="400" alt="Update card with a new version and steps to install it">
 
-Use the same folder. A different folder counts as a new extension, so you would have to enter your settings again. From version 1.11.0 or earlier, overwrite the folder, then click **Reload** in `chrome://extensions`.
+> [!IMPORTANT]
+> If you installed version 1.12.2 or earlier from the `.zip`, remove the old Bara Helper in `chrome://extensions` first, install the new version, then enter your settings again. You only need to do this once.
 
 ## Create a report
 

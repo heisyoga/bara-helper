@@ -132,7 +132,7 @@ The invoice window uses Shadow DOM so its styles do not mix with the admin page.
 - **Pause after a failed sign-in.** Automatic sign-in pauses for 10 minutes, or until the password is saved again, to reduce the risk of locking the account.
 - **No business data in the code.** The bank account and staff names are entered in Settings and stored only in the browser.
 - **Messages are never sent for you.** In WhatsApp Web, the extension only pastes text.
-- **Updates never install themselves.** `update.js` only reads the public release from `api.github.com`, without cookies or user data. Download links are accepted only from this repo. Browsers do not let an extension replace its own files, so staff overwrite the folder themselves.
+- **Updates never install themselves.** `update.js` only reads the public release from `api.github.com`, without cookies or user data. Download links are accepted only from this repo. Browsers do not let an extension replace its own files, so staff load the new version themselves.
 
 | Permission | Reason |
 | :-- | :-- |
@@ -149,7 +149,7 @@ flowchart LR
   T["Tag v*"] --> V["Match version"] --> N["Tests"] --> P["Build and sign .crx"] --> G["GitHub Releases"]
 ```
 
-`scripts/build.sh` creates the `.zip` and `.crx`. The signing key is stored in the `CRX_PRIVATE_KEY` secret, so the `.crx` ID stays the same across versions. The `.pem` file is never committed.
+`scripts/build.sh` creates the `.zip` and `.crx`. The signing key is stored in the `CRX_PRIVATE_KEY` secret, so the `.crx` ID stays the same across versions. Its public key is the `key` in `manifest.json`, so folder installs use the same ID and a new version replaces the old one. The `.pem` file is never committed.
 
 | Release | Contents |
 | :-- | :-- |

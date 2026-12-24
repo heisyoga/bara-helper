@@ -132,7 +132,7 @@ Jendela invoice memakai Shadow DOM supaya gayanya tidak bercampur dengan halaman
 - **Jeda setelah login gagal.** Login otomatis berhenti selama 10 menit, atau sampai password disimpan ulang, supaya akun tidak mudah terkunci.
 - **Data usaha tidak ada di kode.** Nomor rekening dan nama petugas diisi di Pengaturan dan hanya tersimpan di browser.
 - **Pesan tidak terkirim sendiri.** Di WhatsApp Web, extension hanya menempelkan teks.
-- **Pembaruan tidak terpasang sendiri.** `update.js` hanya membaca rilis publik lewat `api.github.com`, tanpa cookie atau data pengguna. Tautan unduhan hanya diterima dari repo ini. Browser tidak mengizinkan extension mengganti berkasnya sendiri, jadi petugas yang menimpa foldernya.
+- **Pembaruan tidak terpasang sendiri.** `update.js` hanya membaca rilis publik lewat `api.github.com`, tanpa cookie atau data pengguna. Tautan unduhan hanya diterima dari repo ini. Browser tidak mengizinkan extension mengganti berkasnya sendiri, jadi petugas yang memuat versi barunya.
 
 | Izin | Alasan |
 | :-- | :-- |
@@ -149,7 +149,7 @@ flowchart LR
   T["Tag v*"] --> V["Cocokkan versi"] --> N["Tes"] --> P["Buat dan tanda tangani .crx"] --> G["GitHub Releases"]
 ```
 
-`scripts/build.sh` membuat `.zip` dan `.crx`. Kunci penandatangan disimpan di secret `CRX_PRIVATE_KEY`, sehingga ID `.crx` sama di setiap versi. Berkas `.pem` tidak pernah masuk repo.
+`scripts/build.sh` membuat `.zip` dan `.crx`. Kunci penandatangan disimpan di secret `CRX_PRIVATE_KEY`, sehingga ID `.crx` sama di setiap versi. Kunci publiknya ada di `key` pada `manifest.json`, supaya pemasangan lewat folder memakai ID yang sama dan versi baru mengganti yang lama. Berkas `.pem` tidak pernah masuk repo.
 
 | Rilis | Isi |
 | :-- | :-- |

@@ -39,16 +39,15 @@
 <h3>Memasang lewat .crx di Helium</h3>
 <ol><li>Buka <code>chrome://flags/#extension-mime-request-handling</code>, lalu pilih <b>Always prompt for install</b>.</li><li>Mulai ulang Helium.</li><li>Unduh <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-crx>berkas .crx terbaru</a>, lalu setujui pemasangannya.</li></ol>
 <div class="note"><strong>Setelan ini berlaku untuk semua situs</strong>Setujui pemasangan hanya kalau Anda sendiri yang mengunduhnya.</div>
-<div class="note"><strong>Pindah dari .zip ke .crx</strong>Browser menganggapnya extension yang berbeda. Isi ulang pengaturan di yang baru, lalu hapus yang lama supaya pengingat tidak berbunyi dua kali.</div>
+<div class="note"><strong>Pindah dari .zip ke .crx</strong>Hapus dulu Bara Helper yang lama di <code>chrome://extensions</code>, pasang .crx, lalu isi ulang pengaturan.</div>
 
 <h2 id="memperbarui">Memperbarui extension</h2>
 <p>Bara Helper mengecek versi baru tiap 6 jam. Kalau ada, Anda mendapat satu notifikasi dan pemberitahuan di bagian atas popup.</p>
-<ol><li>Buka <b>Pengaturan</b> &gt; <b>Pembaruan</b>, lalu klik <b>Unduh</b>.</li><li>Ekstrak berkas .zip, lalu timpa isi folder extension yang lama.</li><li>Klik <b>Muat Ulang Extension</b>.</li><li>Muat ulang tab admin yang masih terbuka.</li></ol>
+<ol><li>Buka <b>Pengaturan</b> &gt; <b>Pembaruan</b>, lalu klik <b>Unduh</b>.</li><li>Ekstrak berkas .zip ke folder tetap.</li><li>Klik <b>Buka Extensions</b>, lalu <b>Load unpacked</b>.</li><li>Pilih folder yang baru. Versi lama otomatis diganti dan pengaturan tetap tersimpan.</li><li>Muat ulang tab admin yang masih terbuka.</li></ol>
 <figure class="narrow"><img src="images/pembaruan.png" width="744" height="577" loading="lazy" alt="Kartu Pembaruan di tab Pengaturan"></figure>
 <p>Kalau Anda memasang lewat .crx, cukup klik <b>Unduh</b>, lalu setujui pemasangannya.</p>
 <p>Untuk mengecek saat itu juga, klik <b>Cek Pembaruan</b>.</p>
-<div class="note"><strong>Pakai folder yang sama</strong>Folder yang berbeda dianggap extension baru, sehingga pengaturan harus diisi ulang.</div>
-<div class="note"><strong>Dari versi 1.11.0 atau lebih lama</strong>Pengecek versi baru ada mulai 1.12.0. Timpa foldernya sekali secara manual, lalu klik Reload di <code>chrome://extensions</code>.</div>
+<div class="note"><strong>Dari .zip versi 1.12.2 atau lebih lama</strong>Hapus dulu Bara Helper yang lama di <code>chrome://extensions</code>, pasang versi baru, lalu isi ulang pengaturan. Ini hanya perlu sekali.</div>
 
 <h2 id="laporan">Membuat laporan</h2>
 <ol><li>Klik ikon Bara Helper, lalu pilih tanggal.</li><li>Pilih petugas. Tambahkan namanya lebih dulu di tab <b>Pengaturan</b>. Urutan klik menjadi urutan nama di laporan.</li><li>Klik <b>Buat Laporan</b>, lalu <b>Salin Teks</b> atau <b>Kirim ke WhatsApp</b>.</li></ol>
@@ -82,8 +81,9 @@
 <h3>Muncul CRX_REQUIRED_PROOF_MISSING</h3><p>Browser menolak .crx karena tidak berasal dari Chrome Web Store. Berkasnya tidak rusak. Di Helium, ubah <code>chrome://flags/#extension-mime-request-handling</code> menjadi <b>Always prompt for install</b>, mulai ulang, lalu unduh lagi. Di Google Chrome, pakai .zip.</p>
 <h3>Tombol Buat Invoice tidak muncul</h3><p>Muat ulang tab admin. Tab yang sudah terbuka sebelum extension dipasang atau diperbarui belum memuat tombolnya.</p>
 <h3>Muncul “Rekening belum diisi”</h3><p>Isi nomor dan nama pemilik di <b>Pengaturan</b> &gt; <b>Rekening Invoice</b>.</p>
-<h3>Versi tidak berubah setelah diperbarui</h3><p>Pastikan berkas baru menimpa folder yang dipakai extension, bukan masuk ke subfolder di dalamnya. Lalu klik <b>Muat Ulang Extension</b>.</p>
-<h3>Extension mati setelah Muat Ulang Extension</h3><p>Buka <code>chrome://extensions</code>, lalu aktifkan <b>Developer mode</b>. Chrome mematikan extension dari folder kalau mode ini tidak aktif.</p>
+<h3>Ada dua Bara Helper</h3><p>Versi 1.12.2 atau lebih lama masih terpasang. Hapus yang nomor versinya lebih rendah di <code>chrome://extensions</code>.</p>
+<h3>Versi tidak berubah setelah diperbarui</h3><p>Pastikan Anda memilih folder yang baru diekstrak saat klik <b>Load unpacked</b>.</p>
+<h3>Extension mati sendiri</h3><p>Buka <code>chrome://extensions</code>, lalu aktifkan <b>Developer mode</b>. Chrome mematikan extension dari folder kalau mode ini tidak aktif.</p>
 <h3>Tidak bisa mengecek versi baru</h3><p>Periksa koneksi, lalu klik <b>Cek Pembaruan</b>. Versi terbaru juga selalu ada di <a href="https://github.com/heisyoga/bara-helper/releases/latest">Releases</a>.</p>
 </article>
 </div>
