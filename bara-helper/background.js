@@ -53,20 +53,32 @@ async function setBadge(settings, text, color, title) {
 
 /* ---------- voice: soft chime + polite Indonesian announcement ---------- */
 let idVoiceName = null;
+/* Google Bahasa Indonesia first, otherwise the system's Indonesian voice. The browser fills the voice list
+   a moment after the worker starts, so wait for it: an early, empty list must not decide the voice. */
 async function pickIndonesianVoice() {
   if (idVoiceName !== null) return idVoiceName;
-  const voices = await new Promise((r) => chrome.tts.getVoices(r));
-  const id = voices.filter((v) => (v.lang || '').toLowerCase().startsWith('id'));
-  const best = id.find((v) => /google/i.test(v.voiceName)) || id[0];
-  idVoiceName = best ? best.voiceName : '';
-  return idVoiceName;
+  let id = [];
+  for (let i = 0; i < 10; i++) {
+    const voices = await new Promise((r) => chrome.tts.getVoices(r));
+    id = voices.filter((v) => (v.lang || '').toLowerCase().startsWith('id'));
+    const google = id.find((v) => /google/i.test(v.voiceName));
+    if (google) return (idVoiceName = google.voiceName);
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  if (!id.length) return ''; // still empty: look again next time
+  return (idVoiceName = id[0].voiceName);
 }
 async function speak(text) {
   const voiceName = await pickIndonesianVoice();
   // slower and a little quieter = calmer, friendlier
   const opts = { lang: 'id-ID', rate: 0.88, pitch: 1.0, volume: 0.9, enqueue: true };
-  if (voiceName) opts.voiceName = voiceName;
-  chrome.tts.speak(text, opts);
+  if (!/google/i.test(voiceName)) {
+    chrome.tts.speak(text, voiceName ? { ...opts, voiceName } : opts);
+    return;
+  }
+  // The Google voice needs internet; if it fails, the system voice still announces
+  const onEvent = (e) => { if (e.type === 'error') chrome.tts.speak(text, opts); };
+  chrome.tts.speak(text, { ...opts, voiceName, onEvent });
 }
 
 /* Soft "ding-dong" before speaking (played from an offscreen page, service workers can't play audio) */
