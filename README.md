@@ -9,7 +9,7 @@
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-ED1C24?logo=googlechrome&logoColor=white&labelColor=0A0A0A)
 ![JavaScript](https://img.shields.io/badge/JavaScript-tanpa_dependensi-ED1C24?logo=javascript&logoColor=white&labelColor=0A0A0A)
 
-**Bahasa Indonesia** · [English](README.en.md)
+**Bahasa Indonesia** · [English](README.en.md) · [Situs dokumentasi](https://heisyoga.github.io/bara-helper/)
 
 </div>
 
@@ -71,7 +71,15 @@ Bara Helper membaca jadwal dari panel admin, lalu mengubahnya menjadi teks yang 
 
 ### Memperbarui extension
 
-Timpa isi folder yang sama dengan versi baru, lalu klik **Reload** di `chrome://extensions`. Folder yang berbeda dianggap extension baru, sehingga pengaturan harus diisi ulang.
+Mulai versi 1.12.0, Bara Helper mengecek rilis baru tiap 6 jam. Kalau ada, notifikasi dan pemberitahuan di popup akan muncul.
+
+1. Buka **Pengaturan** > **Pembaruan**, lalu klik **Unduh**.
+2. Ekstrak berkas `.zip`, lalu timpa isi folder extension yang lama.
+3. Klik **Muat Ulang Extension**.
+
+<img src="docs/images/pembaruan.png" width="400" alt="Kartu Pembaruan dengan versi baru dan langkah memasangnya">
+
+Pakai folder yang sama. Folder yang berbeda dianggap extension baru, sehingga pengaturan harus diisi ulang. Dari versi 1.11.0 atau lebih lama, timpa foldernya, lalu klik **Reload** di `chrome://extensions`.
 
 ## Membuat laporan
 
@@ -126,7 +134,7 @@ Keduanya diatur di tab **Pengaturan**.
 2. Push tag dengan nomor yang sama:
 
    ```bash
-   git tag v1.12.0 && git push origin v1.12.0
+   git tag v1.13.0 && git push origin v1.13.0
    ```
 
 GitHub Actions menjalankan tes, membuat `.crx` dan `.zip`, lalu menerbitkannya di Releases. Untuk menjalankan tes sendiri:
@@ -141,6 +149,7 @@ node --test tests/*.test.js
 
 ## Lihat juga
 
+- [Panduan Bara Helper](https://heisyoga.github.io/bara-helper/panduan.html)
 - [Arsitektur Bara Helper](ARCHITECTURE.md)
 - [Riwayat rilis](https://github.com/heisyoga/bara-helper/releases)
 - [Lisensi font Barlow](bara-helper/fonts/OFL-LICENSE.txt)

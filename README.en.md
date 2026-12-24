@@ -9,7 +9,7 @@
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-ED1C24?logo=googlechrome&logoColor=white&labelColor=0A0A0A)
 ![JavaScript](https://img.shields.io/badge/JavaScript-no_dependencies-ED1C24?logo=javascript&logoColor=white&labelColor=0A0A0A)
 
-[Bahasa Indonesia](README.md) · **English**
+[Bahasa Indonesia](README.md) · **English** · [Documentation site](https://heisyoga.github.io/bara-helper/en/)
 
 </div>
 
@@ -71,7 +71,15 @@ Bara Helper reads the schedule from the admin panel and turns it into text that 
 
 ### Update the extension
 
-Overwrite the contents of the same folder with the new version, then click **Reload** in `chrome://extensions`. A different folder counts as a new extension, so you would have to enter your settings again.
+Starting with version 1.12.0, Bara Helper checks for a new release every 6 hours. When there is one, you get a notification and a notice in the popup.
+
+1. Open **Pengaturan** (Settings) > **Pembaruan** (Updates), then click **Unduh** (Download).
+2. Extract the `.zip` file and overwrite the contents of the old extension folder.
+3. Click **Muat Ulang Extension** (Reload Extension).
+
+<img src="docs/images/pembaruan.png" width="400" alt="Update card with a new version and steps to install it">
+
+Use the same folder. A different folder counts as a new extension, so you would have to enter your settings again. From version 1.11.0 or earlier, overwrite the folder, then click **Reload** in `chrome://extensions`.
 
 ## Create a report
 
@@ -128,7 +136,7 @@ Both are configured in the **Pengaturan** (Settings) tab.
 2. Push a tag with the same number:
 
    ```bash
-   git tag v1.12.0 && git push origin v1.12.0
+   git tag v1.13.0 && git push origin v1.13.0
    ```
 
 GitHub Actions runs the tests, builds the `.crx` and `.zip`, and publishes them in Releases. To run the tests yourself:
@@ -143,6 +151,7 @@ node --test tests/*.test.js
 
 ## See Also
 
+- [Bara Helper Guide](https://heisyoga.github.io/bara-helper/en/guide.html)
 - [Bara Helper architecture](ARCHITECTURE.en.md)
 - [Release history](https://github.com/heisyoga/bara-helper/releases)
 - [Barlow font license](bara-helper/fonts/OFL-LICENSE.txt)

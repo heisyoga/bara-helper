@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bara Helper Guide</title>
+<meta name="description" content="How to install, update, and use Bara Helper.">
+<link rel="canonical" href="https://heisyoga.github.io/bara-helper/en/guide.html">
+<link rel="alternate" hreflang="id" href="https://heisyoga.github.io/bara-helper/panduan.html">
+<link rel="alternate" hreflang="en" href="https://heisyoga.github.io/bara-helper/en/guide.html">
+<meta property="og:title" content="Bara Helper Guide">
+<meta property="og:description" content="How to install, update, and use Bara Helper.">
+<meta property="og:image" content="https://heisyoga.github.io/bara-helper/images/invoice.png">
+<link rel="icon" href="../assets/icon128.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#isi">Skip to content</a>
+<header class="nav"><nav class="nav-in" aria-label="Main">
+  <a class="home" href="./">Bara Helper</a>
+  <a class="opt" href="./">Overview</a>
+  <a href="guide.html" aria-current="page">Guide</a>
+  <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>
+  <a href="../panduan.html" lang="id" hreflang="id">Indonesia</a>
+  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download</a>
+</nav></header>
+<main id="isi">
+<div class="doc">
+<nav class="toc" aria-label="Topics"><p>Get started</p><a href="#memasang">Install the extension</a><a href="#memperbarui">Update the extension</a><p>Daily work</p><a href="#laporan">Create a report</a><a href="#live">Watch the courts</a><a href="#invoice">Create an invoice</a><p>Settings</p><a href="#pengingat">Reminders</a><a href="#login">Automatic sign-in</a><a href="#privasi">Privacy</a><p>Help</p><a href="#masalah">Troubleshooting</a></nav>
+<article>
+<h1>Bara Helper Guide</h1>
+<p class="intro">Install the extension, create reports and invoices, and set up court reminders.</p>
+<details class="toc-m"><summary>Topics</summary><a href="#memasang">Install the extension</a><a href="#memperbarui">Update the extension</a><a href="#laporan">Create a report</a><a href="#live">Watch the courts</a><a href="#invoice">Create an invoice</a><a href="#pengingat">Reminders</a><a href="#login">Automatic sign-in</a><a href="#privasi">Privacy</a><a href="#masalah">Troubleshooting</a></details>
+
+<h2 id="memasang">Install the extension</h2>
+<ol><li>Download the <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>latest .zip file</a> and extract it to a permanent folder.</li><li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose that folder.</li></ol>
+<p>Bara Helper runs in Chrome, Helium, and other Chromium browsers. You need a barabadminton.com admin account. The extension interface is in Indonesian.</p>
+<div class="note"><strong>The .crx file</strong>It is also available in Releases. Drag it onto <code>chrome://extensions</code> to install it. Many Chromium browsers reject .crx files from outside the Web Store. If yours does, use the .zip.</div>
+
+<h2 id="memperbarui">Update the extension</h2>
+<p>Bara Helper checks for a new version every 6 hours. When there is one, you get a single notification and a notice at the top of the popup.</p>
+<ol><li>Open <b>Pengaturan</b> (Settings) &gt; <b>Pembaruan</b> (Updates), then click <b>Unduh</b> (Download).</li><li>Extract the .zip file and overwrite the contents of the old extension folder.</li><li>Click <b>Muat Ulang Extension</b> (Reload Extension).</li><li>Reload any admin tabs that are still open.</li></ol>
+<figure class="narrow"><img src="../images/pembaruan.png" width="744" height="577" loading="lazy" alt="Update card in the Settings tab"></figure>
+<p>To check right away, click <b>Cek Pembaruan</b> (Check for Updates).</p>
+<div class="note"><strong>Use the same folder</strong>A different folder counts as a new extension, so you would have to enter your settings again.</div>
+<div class="note"><strong>From version 1.11.0 or earlier</strong>The update checker starts with 1.12.0. Overwrite the folder manually once, then click Reload in <code>chrome://extensions</code>.</div>
+
+<h2 id="laporan">Create a report</h2>
+<ol><li>Click the Bara Helper icon and pick a date.</li><li>Choose the staff on duty. Add their names in the <b>Pengaturan</b> tab first. The order you click is the order in the report.</li><li>Click <b>Buat Laporan</b> (Create Report), then <b>Salin Teks</b> (Copy Text) or <b>Kirim ke WhatsApp</b> (Send to WhatsApp).</li></ol>
+<figure class="narrow"><img src="../images/laporan.png" width="800" height="2180" loading="lazy" alt="Report tab"></figure>
+<p>In WhatsApp Web, the text is only pasted into the message box. You press send yourself.</p>
+
+<h2 id="live">Watch the courts</h2>
+<p>The <b>Live Lapangan</b> (Live Courts) tab shows the current booking, time left, and next booking on each court. It refreshes every minute.</p>
+<p>The number on the icon, such as <b>2/3</b>, means two of three courts are in use.</p>
+<figure class="narrow"><img src="../images/live-lapangan.png" width="800" height="1964" loading="lazy" alt="Live Courts tab"></figure>
+
+<h2 id="invoice">Create an invoice</h2>
+<p>Before your first invoice, enter the bank account number and holder once in <b>Pengaturan</b> &gt; <b>Rekening Invoice</b> (Invoice Account).</p>
+<ol><li>Open <b>Cek Jadwal</b> (Check Schedule) and click a booking.</li><li>Click <b>Buat Invoice</b> (Create Invoice) next to <b>Ubah Jadwal</b> (Change Schedule).</li><li>Fill in the name on the <b>Nama:</b> line, then click <b>Salin Teks</b> (Copy Text).</li></ol>
+<figure><img src="../images/tombol-invoice.png" width="1800" height="500" loading="lazy" alt="Create Invoice button next to Change Schedule"></figure>
+<p>Only the last 4 digits of the account number appear on screen. The copied text contains the full number.</p>
+<div class="scroll"><table><thead><tr><th>Situation</th><th>Result in the invoice</th></tr></thead><tbody><tr><td>Several booking codes, one group ID</td><td>Combined into one invoice</td></tr><tr><td>Consecutive hours on the same court</td><td>Written as one range</td></tr><tr><td>Several dates with the same schedule</td><td>Combined into one block</td></tr><tr><td>Every same weekday in a month</td><td>Setiap hari Rabu, Desember 2026 (Every Wednesday)</td></tr><tr><td>Cancelled booking</td><td>Not counted</td></tr></tbody></table></div>
+
+<h2 id="pengingat">Reminders</h2>
+<p>Set these in the <b>Pengaturan</b> tab. Notifications and voice play before a session ends or a court is needed. Reminders keep running with the popup closed, as long as the browser is open.</p>
+
+<h2 id="login">Automatic sign-in</h2>
+<p>Optional. Your password is stored encrypted in the browser and used only on the barabadminton.com sign-in page.</p>
+<div class="note warn"><strong>Don’t turn this on for a shared computer</strong>Anyone using the same browser profile can trigger automatic sign-in.</div>
+
+<h2 id="privasi">Privacy</h2>
+<ul><li>Reservation data is only read, never changed.</li><li>The account number and password are encrypted with a key that can’t be exported from the browser.</li><li>The update checker only reads the public release page on GitHub. None of your data is sent.</li></ul>
+<p>For technical details, see <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>.</p>
+
+<h2 id="masalah">Troubleshooting</h2>
+<h3>The Buat Invoice button is missing</h3><p>Reload the admin tab. Tabs that were open before you installed or updated the extension don’t have the button yet.</p>
+<h3>You see “Rekening belum diisi”</h3><p>No bank account is saved. Enter the number and holder in <b>Pengaturan</b> &gt; <b>Rekening Invoice</b>.</p>
+<h3>The version doesn’t change after an update</h3><p>Make sure the new files overwrote the folder the extension uses, rather than landing in a subfolder. Then click <b>Muat Ulang Extension</b>.</p>
+<h3>The extension turns off after Muat Ulang Extension</h3><p>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>. Chrome disables extensions loaded from a folder when it is off.</p>
+<h3>The update check fails</h3><p>Check your connection, then click <b>Cek Pembaruan</b>. The latest version is also always in <a href="https://github.com/heisyoga/bara-helper/releases/latest">Releases</a>.</p>
+</article>
+</div>
+</main>
+<footer><div>
+  <p>All images use sample data.</p>
+  <a href="https://github.com/heisyoga/bara-helper">GitHub</a>
+  <a href="https://github.com/heisyoga/bara-helper/releases">Release history</a>
+  <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>
+</div></footer>
+</body>
+</html>

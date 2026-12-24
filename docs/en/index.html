@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bara Helper</title>
+<meta name="description" content="Reports, live courts, and invoices straight from the Bara Badminton Hall admin panel.">
+<link rel="canonical" href="https://heisyoga.github.io/bara-helper/en/">
+<link rel="alternate" hreflang="id" href="https://heisyoga.github.io/bara-helper/">
+<link rel="alternate" hreflang="en" href="https://heisyoga.github.io/bara-helper/en/">
+<meta property="og:title" content="Bara Helper">
+<meta property="og:description" content="Reports, live courts, and invoices straight from the Bara Badminton Hall admin panel.">
+<meta property="og:image" content="https://heisyoga.github.io/bara-helper/images/invoice.png">
+<link rel="icon" href="../assets/icon128.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#isi">Skip to content</a>
+<header class="nav"><nav class="nav-in" aria-label="Main">
+  <a class="home" href="./">Bara Helper</a>
+  <a class="opt" href="./" aria-current="page">Overview</a>
+  <a href="guide.html">Guide</a>
+  <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>
+  <a href="../" lang="id" hreflang="id">Indonesia</a>
+  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download</a>
+</nav></header>
+<main id="isi">
+<section class="hero">
+  <h1>Every court,<br>at a glance.</h1>
+  <p class="lead">Bara Helper watches the courts, writes the daily report, and prepares invoices straight from the Bara Badminton Hall admin panel.</p>
+  <div class="actions"><a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download Bara Helper</a><a href="guide.html">Read the guide</a></div>
+  <p class="version" data-version></p>
+  <div class="hall">
+    <div class="courts">
+    <div class="court">
+      <svg viewBox="-.1 -.1 6.3 13.6" aria-hidden="true"><rect class="floor" width="6.1" height="13.4"/><rect class="left" width="6.1" height="0"/><path class="marks" d="M0 0H6.1V13.4H0ZM.46 0V13.4M5.64 0V13.4M0 .76H6.1M0 12.64H6.1M0 4.72H6.1M0 8.68H6.1M3.05 0V4.72M3.05 8.68V13.4"/><path class="net" d="M-.1 6.7H6.2"/></svg>
+      <h2>Court 1</h2><p></p><p></p>
+    </div>
+    <div class="court">
+      <svg viewBox="-.1 -.1 6.3 13.6" aria-hidden="true"><rect class="floor" width="6.1" height="13.4"/><rect class="left" width="6.1" height="0"/><path class="marks" d="M0 0H6.1V13.4H0ZM.46 0V13.4M5.64 0V13.4M0 .76H6.1M0 12.64H6.1M0 4.72H6.1M0 8.68H6.1M3.05 0V4.72M3.05 8.68V13.4"/><path class="net" d="M-.1 6.7H6.2"/></svg>
+      <h2>Court 2</h2><p></p><p></p>
+    </div>
+    <div class="court">
+      <svg viewBox="-.1 -.1 6.3 13.6" aria-hidden="true"><rect class="floor" width="6.1" height="13.4"/><rect class="left" width="6.1" height="0"/><path class="marks" d="M0 0H6.1V13.4H0ZM.46 0V13.4M5.64 0V13.4M0 .76H6.1M0 12.64H6.1M0 4.72H6.1M0 8.68H6.1M3.05 0V4.72M3.05 8.68V13.4"/><path class="net" d="M-.1 6.7H6.2"/></svg>
+      <h2>Court 3</h2><p></p><p></p>
+    </div>
+    </div>
+    <div class="clock">
+      <output id="now" for="clock">19.35</output>
+      <input id="clock" type="range" min="1080" max="1320" step="5" value="1175" aria-label="Time">
+      <div class="badge-demo" aria-hidden="true"><img src="../assets/icon128.png" width="40" height="40" alt=""><span id="busy">2/3</span></div>
+    </div>
+    <p class="hint">Drag the time. Red shows how much playing time is left.</p>
+  </div>
+</section>
+
+<section class="act fog">
+  <h2>Many bookings. One invoice.</h2>
+  <p class="lead">Click Buat Invoice next to Ubah Jadwal. Every booking code in the same group is combined, with total hours and payment filled in.</p>
+  <img class="shot" src="../images/invoice.png" width="1800" height="1440" loading="lazy" alt="Invoice window with editable billing text">
+</section>
+
+<div class="pair">
+  <section>
+    <h2>Reports ready to send</h2>
+    <p>Pick a date and staff. Copy the text, or paste it into a WhatsApp chat.</p>
+    <div class="crop"><img src="../images/laporan.png" width="800" height="2180" loading="lazy" alt="Report tab with date, staff, and the finished report"></div>
+  </section>
+  <section>
+    <h2>Know before time runs out</h2>
+    <p>Voice and notifications tell you before a session ends or a court is needed.</p>
+    <div class="crop"><img src="../images/live-lapangan.png" width="800" height="1964" loading="lazy" alt="Live tab with current and upcoming bookings"></div>
+  </section>
+</div>
+
+<section class="update">
+  <div>
+    <h2>New versions come to you</h2>
+    <p>Bara Helper checks for a new release every 6 hours, then shows you how to update. Your settings stay in place.</p>
+    <p><a href="guide.html#memperbarui">How to update</a></p>
+  </div>
+  <img src="../images/pembaruan.png" width="744" height="577" loading="lazy" alt="Update card with a new version and steps to install it">
+</section>
+
+<section class="private"><div>
+  <h2>Your data stays in your browser.</h2>
+  <dl>
+    <div><dt>Reservations are read-only</dt><dd>Bara Helper never creates, changes, or deletes reservation data.</dd></div>
+    <div><dt>Encrypted account and password</dt><dd>Only the last 4 digits of the bank account number appear on screen.</dd></div>
+    <div><dt>You press send</dt><dd>In WhatsApp Web, the text is only pasted into the message box.</dd></div>
+  </dl>
+</div></section>
+
+<section class="act end">
+  <h2>Install in three steps</h2>
+  <ol class="steps">
+    <li>Download the .zip file and extract it to a permanent folder.</li>
+    <li>Open chrome://extensions and turn on Developer mode.</li>
+    <li>Click Load unpacked and choose that folder.</li>
+  </ol>
+  <div class="actions"><a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Download Bara Helper</a><a href="guide.html#memasang">Installation guide</a></div>
+</section>
+</main>
+<footer><div>
+  <p>All images use sample data.</p>
+  <a href="https://github.com/heisyoga/bara-helper">GitHub</a>
+  <a href="https://github.com/heisyoga/bara-helper/releases">Release history</a>
+  <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.en.md">Architecture</a>
+</div></footer>
+</body>
+</html>

@@ -1,7 +1,7 @@
 'use strict';
 /* Background worker: badge "dipakai/total" + pengingat sisa waktu (notifikasi + suara Bahasa Indonesia).
    Read-only: only GET requests to barabadminton.com. */
-importScripts('lib.js');
+importScripts('lib.js', 'update.js');
 
 const DEFAULTS = {
   remindEnabled: true,   // pengingat sebelum waktu bermain habis
@@ -315,12 +315,36 @@ function runTick() {
 
 function ensureAlarm() {
   chrome.alarms.get(TICK, (a) => { if (!a) chrome.alarms.create(TICK, { periodInMinutes: 1, delayInMinutes: 0.1 }); });
+  chrome.alarms.get(UPDATE_ALARM, (a) => { if (!a) chrome.alarms.create(UPDATE_ALARM, { periodInMinutes: 360, delayInMinutes: 1 }); });
 }
+
+/* ---------- versi baru: cek tiap 6 jam, satu notifikasi per versi ---------- */
+const UPDATE_ALARM = 'bara-update';
+const UPDATE_NOTE = 'bara-update';
+async function announceUpdate() {
+  const info = await checkForUpdate();
+  if (!hasUpdate(info)) return;
+  const { updateNotified } = await chrome.storage.local.get('updateNotified');
+  if (updateNotified === info.latest) return;
+  await chrome.storage.local.set({ updateNotified: info.latest });
+  chrome.notifications.create(UPDATE_NOTE, {
+    type: 'basic', iconUrl: 'icons/icon128.png', priority: 1,
+    title: `Bara Helper ${info.latest} tersedia`,
+    message: 'Klik ikon Bara Helper, lalu buka Pengaturan > Pembaruan.'
+  });
+}
+chrome.notifications.onClicked.addListener(async (id) => {
+  if (id !== UPDATE_NOTE) return;
+  chrome.notifications.clear(id);
+  const { updateInfo } = await chrome.storage.local.get('updateInfo');
+  if (updateInfo && updateInfo.page) chrome.tabs.create({ url: updateInfo.page });
+});
 
 chrome.runtime.onInstalled.addListener(() => { ensureAlarm(); runTick(); });
 chrome.runtime.onStartup.addListener(() => { ensureAlarm(); runTick(); });
 chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === TICK || a.name.startsWith(AT_PREFIX)) runTick();
+  if (a.name === UPDATE_ALARM) announceUpdate().catch((e) => console.warn('Bara update', e));
 });
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.type === 'tick') { ensureAlarm(); runTick().then(() => sendResponse({ ok: true })); return true; }

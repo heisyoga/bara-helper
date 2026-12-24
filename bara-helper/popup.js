@@ -28,6 +28,10 @@ const els = {
   credState: $('credState'), credSave: $('credSave'), credClear: $('credClear'),
   payNumber: $('payNumber'), payName: $('payName'), payState: $('payState'),
   paySave: $('paySave'), payClear: $('payClear'),
+  updateBanner: $('updateBanner'), updateBannerText: $('updateBannerText'), updateOpen: $('updateOpen'),
+  updateCard: $('updateCard'), updateVersion: $('updateVersion'), updateState: $('updateState'),
+  updateSteps: $('updateSteps'), updateList: $('updateList'), updateDownload: $('updateDownload'),
+  updateReload: $('updateReload'), updateCheck: $('updateCheck'),
   waBtn: $('waBtn'), remindEnabled: $('remindEnabled'), remindMinutes: $('remindMinutes'),
   voiceEnabled: $('voiceEnabled'), badgeEnabled: $('badgeEnabled'),
   startEnabled: $('startEnabled'), startMinutes: $('startMinutes'),
@@ -510,6 +514,35 @@ async function clearCred() {
   showToast('Login dihapus');
 }
 
+/* ---------- pembaruan (logika cek ada di update.js) ---------- */
+let updateUrl = '';
+async function renderUpdate(info) {
+  const current = chrome.runtime.getManifest().version;
+  const available = hasUpdate(info);
+  els.updateVersion.textContent = `Versi ${current}`;
+  els.updateBanner.hidden = !available;
+  els.updateSteps.hidden = !available;
+  els.updateState.className = 'cred-state' + (info.failed ? ' err' : available ? '' : ' ok');
+  els.updateState.textContent = info.failed ? 'Tidak bisa mengecek versi baru. Periksa koneksi, lalu coba lagi.'
+    : available ? `Versi ${info.latest} tersedia.` : 'Sudah versi terbaru.';
+  if (!available) return;
+  els.updateBannerText.textContent = `Versi ${info.latest} tersedia`;
+  // "development" = Load unpacked: the folder can be overwritten and reloaded from here
+  const unpacked = (await chrome.management.getSelf()).installType === 'development';
+  updateUrl = (unpacked ? info.zip : info.crx) || info.page;
+  const steps = unpacked
+    ? ['Unduh berkas .zip, lalu ekstrak.', 'Timpa isi folder extension yang lama dengan isi yang baru.', 'Klik Muat Ulang Extension.']
+    : ['Unduh berkas .crx.', 'Buka chrome://extensions.', 'Seret berkas tadi ke halaman itu.'];
+  els.updateList.replaceChildren(...steps.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  els.updateReload.hidden = !unpacked;
+}
+async function checkUpdateNow() {
+  els.updateCheck.disabled = true;
+  els.updateState.className = 'cred-state';
+  els.updateState.textContent = 'Mengecek versi baru…';
+  try { await renderUpdate(await checkForUpdate(true)); } finally { els.updateCheck.disabled = false; }
+}
+
 /* ---------- main ---------- */
 async function generate() {
   savePrefs();
@@ -659,6 +692,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     els.loginPass.type = show ? 'text' : 'password';
     els.pwToggle.textContent = show ? 'Tutup' : 'Lihat';
   });
+  els.updateCheck.addEventListener('click', checkUpdateNow);
+  els.updateDownload.addEventListener('click', () => chrome.tabs.create({ url: updateUrl }));
+  els.updateReload.addEventListener('click', () => chrome.runtime.reload());
+  els.updateOpen.addEventListener('click', () => { switchView('settings'); els.updateCard.scrollIntoView({ block: 'start' }); });
+  checkForUpdate().then(renderUpdate).catch(() => {});
   els.refreshBtn.addEventListener('click', () => loadLive(false));
   const { lastView } = await chrome.storage.local.get('lastView');
   if (lastView && lastView !== 'report') switchView(lastView);

@@ -375,3 +375,10 @@ textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(237, 28, 3
 .field.inline.sub { padding-left: 44px; }
 .field.inline.sub span { color: var(--muted); }
 .divider { height: 1px; background: #EEF0F4; margin: 2px 0; }
+
+/* v1.12 pembaruan */
+.update-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-left: 4px solid var(--red); }
+.update-banner .btn-dark { flex: none; height: 34px; padding: 0 14px; }
+#updateState { margin-top: 0; }
+.update-steps { margin: 10px 0 0; padding-left: 20px; font-size: 13px; color: var(--ink); }
+.update-steps li + li { margin-top: 4px; }

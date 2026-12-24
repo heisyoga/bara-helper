@@ -36,6 +36,11 @@
       </button>
     </section>
 
+    <section id="updateBanner" class="card update-banner" hidden>
+      <p id="updateBannerText" class="selected-label"></p>
+      <button id="updateOpen" class="btn-dark" type="button">Perbarui</button>
+    </section>
+
     <div id="viewReport">
     <section class="card">
       <div class="date-strip">
@@ -234,11 +239,29 @@
         </div>
         <p class="meta-sub small">Nama yang sama dengan jam yang sama di beberapa lapangan digabung jadi satu pemberitahuan. Pengingat tetap jalan walau popup ditutup, selama Chrome terbuka.</p>
       </section>
+
+      <section id="updateCard" class="card">
+        <div class="card-head">
+          <h2 class="card-title">Pembaruan</h2>
+          <span id="updateVersion" class="badge"></span>
+        </div>
+        <p id="updateState" class="cred-state" role="status" aria-live="polite"></p>
+        <div id="updateSteps" hidden>
+          <ol id="updateList" class="update-steps"></ol>
+          <div class="result-actions">
+            <button id="updateDownload" class="btn-dark" type="button">Unduh</button>
+            <button id="updateReload" class="btn-outline" type="button">Muat Ulang Extension</button>
+          </div>
+        </div>
+        <button id="updateCheck" class="btn-outline" type="button">Cek Pembaruan</button>
+        <p class="meta-sub small">Dicek otomatis tiap 6 jam dari GitHub. Pengaturan tetap tersimpan setelah pembaruan.</p>
+      </section>
     </div>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="lib.js"></script>
+  <script src="update.js"></script>
   <script src="wa.js"></script>
   <script src="popup.js"></script>
 </body>

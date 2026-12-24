@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Bara Helper</title>
+<meta name="description" content="Cara memasang, memperbarui, dan memakai Bara Helper.">
+<link rel="canonical" href="https://heisyoga.github.io/bara-helper/panduan.html">
+<link rel="alternate" hreflang="id" href="https://heisyoga.github.io/bara-helper/panduan.html">
+<link rel="alternate" hreflang="en" href="https://heisyoga.github.io/bara-helper/en/guide.html">
+<meta property="og:title" content="Panduan Bara Helper">
+<meta property="og:description" content="Cara memasang, memperbarui, dan memakai Bara Helper.">
+<meta property="og:image" content="https://heisyoga.github.io/bara-helper/images/invoice.png">
+<link rel="icon" href="assets/icon128.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="nav"><nav class="nav-in" aria-label="Utama">
+  <a class="home" href="./">Bara Helper</a>
+  <a class="opt" href="./">Ikhtisar</a>
+  <a href="panduan.html" aria-current="page">Panduan</a>
+  <a class="opt" href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.md">Arsitektur</a>
+  <a href="en/guide.html" lang="en" hreflang="en">English</a>
+  <a class="pill" href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>Unduh</a>
+</nav></header>
+<main id="isi">
+<div class="doc">
+<nav class="toc" aria-label="Topik"><p>Mulai</p><a href="#memasang">Memasang extension</a><a href="#memperbarui">Memperbarui extension</a><p>Pekerjaan harian</p><a href="#laporan">Membuat laporan</a><a href="#live">Memantau lapangan</a><a href="#invoice">Membuat invoice</a><p>Penyesuaian</p><a href="#pengingat">Pengingat</a><a href="#login">Login otomatis</a><a href="#privasi">Privasi</a><p>Bantuan</p><a href="#masalah">Mengatasi masalah</a></nav>
+<article>
+<h1>Panduan Bara Helper</h1>
+<p class="intro">Pasang extension, buat laporan dan invoice, lalu atur pengingat lapangan.</p>
+<details class="toc-m"><summary>Topik</summary><a href="#memasang">Memasang extension</a><a href="#memperbarui">Memperbarui extension</a><a href="#laporan">Membuat laporan</a><a href="#live">Memantau lapangan</a><a href="#invoice">Membuat invoice</a><a href="#pengingat">Pengingat</a><a href="#login">Login otomatis</a><a href="#privasi">Privasi</a><a href="#masalah">Mengatasi masalah</a></details>
+
+<h2 id="memasang">Memasang extension</h2>
+<ol><li>Unduh <a href="https://github.com/heisyoga/bara-helper/releases/latest" data-zip>berkas .zip terbaru</a>, lalu ekstrak ke folder tetap.</li><li>Buka <code>chrome://extensions</code> dan aktifkan <b>Developer mode</b>.</li><li>Klik <b>Load unpacked</b>, lalu pilih folder tadi.</li></ol>
+<p>Bara Helper berjalan di Chrome, Helium, dan browser Chromium lain. Anda memerlukan akun admin barabadminton.com.</p>
+<div class="note"><strong>Berkas .crx</strong>Berkas ini juga tersedia di Releases. Seret ke <code>chrome://extensions</code> untuk memasangnya. Banyak browser Chromium menolak .crx dari luar Web Store. Kalau ditolak, pakai .zip.</div>
+
+<h2 id="memperbarui">Memperbarui extension</h2>
+<p>Bara Helper mengecek versi baru tiap 6 jam. Kalau ada, Anda mendapat satu notifikasi dan pemberitahuan di bagian atas popup.</p>
+<ol><li>Buka <b>Pengaturan</b> &gt; <b>Pembaruan</b>, lalu klik <b>Unduh</b>.</li><li>Ekstrak berkas .zip, lalu timpa isi folder extension yang lama.</li><li>Klik <b>Muat Ulang Extension</b>.</li><li>Muat ulang tab admin yang masih terbuka.</li></ol>
+<figure class="narrow"><img src="images/pembaruan.png" width="744" height="577" loading="lazy" alt="Kartu Pembaruan di tab Pengaturan"></figure>
+<p>Untuk mengecek saat itu juga, klik <b>Cek Pembaruan</b>.</p>
+<div class="note"><strong>Pakai folder yang sama</strong>Folder yang berbeda dianggap extension baru, sehingga pengaturan harus diisi ulang.</div>
+<div class="note"><strong>Dari versi 1.11.0 atau lebih lama</strong>Pengecek versi baru ada mulai 1.12.0. Timpa foldernya sekali secara manual, lalu klik Reload di <code>chrome://extensions</code>.</div>
+
+<h2 id="laporan">Membuat laporan</h2>
+<ol><li>Klik ikon Bara Helper, lalu pilih tanggal.</li><li>Pilih petugas. Tambahkan namanya lebih dulu di tab <b>Pengaturan</b>. Urutan klik menjadi urutan nama di laporan.</li><li>Klik <b>Buat Laporan</b>, lalu <b>Salin Teks</b> atau <b>Kirim ke WhatsApp</b>.</li></ol>
+<figure class="narrow"><img src="images/laporan.png" width="800" height="2180" loading="lazy" alt="Tab Laporan"></figure>
+<p>Di WhatsApp Web, teks hanya ditempel ke kolom pesan. Anda sendiri yang menekan kirim.</p>
+
+<h2 id="live">Memantau lapangan</h2>
+<p>Tab <b>Live Lapangan</b> menampilkan booking yang berlangsung, sisa waktunya, dan booking berikutnya di tiap line. Data diperbarui setiap menit.</p>
+<p>Angka di ikon, misalnya <b>2/3</b>, berarti dua dari tiga lapangan sedang dipakai.</p>
+<figure class="narrow"><img src="images/live-lapangan.png" width="800" height="1964" loading="lazy" alt="Tab Live Lapangan"></figure>
+
+<h2 id="invoice">Membuat invoice</h2>
+<p>Sebelum invoice pertama, isi nomor rekening dan pemiliknya sekali di <b>Pengaturan</b> &gt; <b>Rekening Invoice</b>.</p>
+<ol><li>Buka <b>Cek Jadwal</b>, lalu klik salah satu bookingan.</li><li>Klik <b>Buat Invoice</b> di samping <b>Ubah Jadwal</b>.</li><li>Isi nama di baris <b>Nama:</b>, lalu klik <b>Salin Teks</b>.</li></ol>
+<figure><img src="images/tombol-invoice.png" width="1800" height="500" loading="lazy" alt="Tombol Buat Invoice di samping Ubah Jadwal"></figure>
+<p>Layar hanya menampilkan 4 digit terakhir nomor rekening. Teks yang disalin memuat nomor lengkap.</p>
+<div class="scroll"><table><thead><tr><th>Kondisi</th><th>Hasil di invoice</th></tr></thead><tbody><tr><td>Beberapa kode booking, satu group ID</td><td>Digabung menjadi satu invoice</td></tr><tr><td>Jam berurutan di line yang sama</td><td>Ditulis sebagai satu rentang</td></tr><tr><td>Beberapa tanggal dengan jadwal sama</td><td>Digabung dalam satu blok</td></tr><tr><td>Semua hari yang sama dalam sebulan</td><td>Setiap hari Rabu, Desember 2026</td></tr><tr><td>Booking dibatalkan</td><td>Tidak dihitung</td></tr></tbody></table></div>
+
+<h2 id="pengingat">Pengingat</h2>
+<p>Atur di tab <b>Pengaturan</b>. Notifikasi dan suara muncul sebelum waktu bermain habis atau lapangan dipakai. Pengingat tetap berjalan saat popup ditutup, selama browser terbuka.</p>
+
+<h2 id="login">Login otomatis</h2>
+<p>Opsional. Password disimpan terenkripsi di browser dan hanya dipakai di halaman login barabadminton.com.</p>
+<div class="note warn"><strong>Jangan aktifkan di komputer bersama</strong>Siapa pun yang memakai profil browser yang sama bisa memicu login otomatis.</div>
+
+<h2 id="privasi">Privasi</h2>
+<ul><li>Data reservasi hanya dibaca, tidak pernah diubah.</li><li>Nomor rekening dan password dienkripsi dengan kunci yang tidak dapat diekspor dari browser.</li><li>Pengecek versi baru hanya membaca halaman rilis publik di GitHub. Data Anda tidak ikut dikirim.</li></ul>
+<p>Penjelasan teknisnya ada di <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.md#keamanan">Arsitektur</a>.</p>
+
+<h2 id="masalah">Mengatasi masalah</h2>
+<h3>Tombol Buat Invoice tidak muncul</h3><p>Muat ulang tab admin. Tab yang sudah terbuka sebelum extension dipasang atau diperbarui belum memuat tombolnya.</p>
+<h3>Muncul “Rekening belum diisi”</h3><p>Isi nomor dan nama pemilik di <b>Pengaturan</b> &gt; <b>Rekening Invoice</b>.</p>
+<h3>Versi tidak berubah setelah diperbarui</h3><p>Pastikan berkas baru menimpa folder yang dipakai extension, bukan masuk ke subfolder di dalamnya. Lalu klik <b>Muat Ulang Extension</b>.</p>
+<h3>Extension mati setelah Muat Ulang Extension</h3><p>Buka <code>chrome://extensions</code>, lalu aktifkan <b>Developer mode</b>. Chrome mematikan extension dari folder kalau mode ini tidak aktif.</p>
+<h3>Tidak bisa mengecek versi baru</h3><p>Periksa koneksi, lalu klik <b>Cek Pembaruan</b>. Versi terbaru juga selalu ada di <a href="https://github.com/heisyoga/bara-helper/releases/latest">Releases</a>.</p>
+</article>
+</div>
+</main>
+<footer><div>
+  <p>Semua gambar memakai data contoh.</p>
+  <a href="https://github.com/heisyoga/bara-helper">GitHub</a>
+  <a href="https://github.com/heisyoga/bara-helper/releases">Riwayat rilis</a>
+  <a href="https://github.com/heisyoga/bara-helper/blob/main/ARCHITECTURE.md">Arsitektur</a>
+</div></footer>
+</body>
+</html>
