@@ -70,6 +70,7 @@ flowchart LR
 | [`wa.js`](bara-helper/wa.js) | WhatsApp Web | Panel pemilih chat dan penempelan teks |
 | [`invoice.js`](bara-helper/invoice.js) | Content script | Pembacaan halaman dan penyusunan teks, tanpa akses jaringan |
 | [`invoice-content.js`](bara-helper/invoice-content.js) | Content script | Tombol, pengambilan halaman, dan jendela invoice |
+| [`schedule-content.js`](bara-helper/schedule-content.js) | Content script | Nama dari Catatan Admin di halaman Cek Jadwal |
 
 Popup berbicara dengan service worker lewat pesan. Yang utama: `tick` (perbarui sekarang), `autoLogin` (masuk lagi), dan `testVoice` (coba suara). Service worker mengirim `bara-chime` ke offscreen document. Rekening hanya dibuka oleh service worker: popup menerima nomor tersamar lewat `accountInfo`, dan content script invoice memintanya lewat `getAccount`.
 

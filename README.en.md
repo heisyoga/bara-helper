@@ -89,7 +89,7 @@ Starting with version 1.12.0, Bara Helper checks for a new release every 6 hours
 2. Choose the staff on duty. Add their names first in the **Pengaturan** (Settings) tab. The order you click is the order in the report.
 3. Click **Buat Laporan** (Create Report), then **Salin Teks** (Copy Text) or **Kirim ke WhatsApp** (Send to WhatsApp).
 
-For bookings made under the hall operator's name, the name comes from the first line of the admin note.
+For bookings made under the hall operator's name, the name comes from the first line of the admin note. The website's **Cek Jadwal** (schedule) page shows that name too. If the note is empty, the original name stays.
 
 <img src="docs/images/whatsapp.png" width="460" alt="Bara report panel in WhatsApp Web for choosing the destination chat">
 

@@ -89,7 +89,7 @@ Mulai versi 1.12.0, Bara Helper mengecek rilis baru tiap 6 jam. Kalau ada, notif
 2. Pilih petugas. Tambahkan namanya lebih dulu di tab **Pengaturan**. Urutan klik menjadi urutan nama di laporan.
 3. Klik **Buat Laporan**, lalu **Salin Teks** atau **Kirim ke WhatsApp**.
 
-Untuk booking yang dibuat atas nama pengelola hall, nama diambil dari baris pertama Catatan Admin.
+Untuk booking yang dibuat atas nama pengelola hall, nama diambil dari baris pertama Catatan Admin. Halaman **Cek Jadwal** di website juga menampilkan nama itu. Jika catatannya kosong, nama asli tetap dipakai.
 
 <img src="docs/images/whatsapp.png" width="460" alt="Panel Laporan Bara di WhatsApp Web untuk memilih chat tujuan">
 

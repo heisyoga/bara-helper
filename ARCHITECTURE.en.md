@@ -70,6 +70,7 @@ flowchart LR
 | [`wa.js`](bara-helper/wa.js) | WhatsApp Web | Chat picker panel and text pasting |
 | [`invoice.js`](bara-helper/invoice.js) | Content script | Page parsing and text composition, with no network access |
 | [`invoice-content.js`](bara-helper/invoice-content.js) | Content script | Button, page loading, and invoice window |
+| [`schedule-content.js`](bara-helper/schedule-content.js) | Content script | Admin note names on the Cek Jadwal page |
 
 The popup talks to the service worker with messages. The main ones are: `tick` (refresh now), `autoLogin` (sign in again), and `testVoice` (test the voice). The service worker sends `bara-chime` to the offscreen document. Only the service worker decrypts the bank account: the popup receives a masked number through `accountInfo`, and the invoice content script requests it through `getAccount`.
 
