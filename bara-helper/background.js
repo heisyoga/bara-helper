@@ -358,6 +358,16 @@ chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === TICK || a.name.startsWith(AT_PREFIX)) runTick();
   if (a.name === UPDATE_ALARM) announceUpdate().catch((e) => console.warn('Bara update', e));
 });
+/* S&K for the PDF: the public terms page plus the logo; content scripts on WhatsApp cannot load either */
+async function termsSource() {
+  const url = `${BARA_BASE}/terms`;
+  const [page, logo] = await Promise.all([
+    fetch(url, { method: 'GET', credentials: 'omit', cache: 'no-store' }),
+    fetch(chrome.runtime.getURL('assets/lockup-dark.png')).then((r) => r.arrayBuffer())
+  ]);
+  if (!page.ok) return null;
+  return { url, html: await page.text(), logo: _b64(logo) };
+}
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.type === 'tick') { ensureAlarm(); runTick().then(() => sendResponse({ ok: true })); return true; }
   if (msg && msg.type === 'autoLogin') { autoLogin().then(sendResponse); return true; }
@@ -367,6 +377,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   }
   if (msg && msg.type === 'getAccount') { // invoice-content.js
     loadAccount().then((a) => sendResponse(a ? { ...a, masked: maskNumber(a.number) } : null), () => sendResponse(null));
+    return true;
+  }
+  if (msg && msg.type === 'getTerms') { // terms-file.js
+    termsSource().then(sendResponse, () => sendResponse(null));
     return true;
   }
   if (msg && msg.type === 'saveAccount') {

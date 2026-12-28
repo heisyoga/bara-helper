@@ -67,6 +67,8 @@ flowchart LR
 | [`lib.js`](bara-helper/lib.js) | Popup and service worker | Schedule loading, hour merging, password encryption |
 | [`update.js`](bara-helper/update.js) | Popup and service worker | Checks for the latest release on GitHub |
 | [`offscreen.js`](bara-helper/offscreen.js) | Offscreen document | Chime before a voice reminder |
+| [`terms-file.js`](bara-helper/terms-file.js) | Content script | Terms PDF file for the invoice window and `/snk` |
+| [`snk-content.js`](bara-helper/snk-content.js) | WhatsApp Web | `/snk` command: attaches the terms PDF |
 | [`wa.js`](bara-helper/wa.js) | WhatsApp Web | Chat picker panel and text pasting |
 | [`invoice.js`](bara-helper/invoice.js) | Content script | Page parsing and text composition, with no network access |
 | [`terms-pdf.js`](bara-helper/terms-pdf.js) | Content script | Terms PDF layout, no network access |
@@ -133,13 +135,13 @@ The invoice window uses Shadow DOM so its styles do not mix with the admin page.
 - **Encrypted password and bank account.** Both are encrypted with 256-bit AES-GCM. The key cannot be exported from the browser.
 - **Pause after a failed sign-in.** Automatic sign-in pauses for 10 minutes, or until the password is saved again, to reduce the risk of locking the account.
 - **No business data in the code.** The bank account and staff names are entered in Settings and stored only in the browser.
-- **Messages are never sent for you.** In WhatsApp Web, the extension only pastes text.
+- **Messages are never sent for you.** In WhatsApp Web, the extension only pastes text or attaches the terms PDF.
 - **Updates never install themselves.** `update.js` only reads the public release from `api.github.com`, without cookies or user data. Download links are accepted only from this repo. Browsers do not let an extension replace its own files, so staff load the new version themselves.
 
 | Permission | Reason |
 | :-- | :-- |
 | `barabadminton.com` | Read schedules and add the invoice button |
-| `web.whatsapp.com` | Paste reports into a chat |
+| `web.whatsapp.com` | Paste reports and attach the terms PDF in a chat |
 | `storage` | Save settings |
 | `tabs`, `scripting` | Use open admin and WhatsApp tabs, and sign in automatically |
 | `alarms`, `notifications`, `tts`, `offscreen` | Reminders, version checks, voice, and chime |

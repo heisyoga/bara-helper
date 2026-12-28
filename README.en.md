@@ -104,7 +104,7 @@ The **Live Lapangan** tab shows the current booking, its remaining time, and the
 1. Open **Cek Jadwal** (Check Schedule) and click a booking.
 2. Click **Buat Invoice** (Create Invoice) next to **Ubah Jadwal** (Change Schedule).
 3. Fill in the name on the `Nama:` line, then click **Salin Teks** (Copy Text).
-4. To send the terms and conditions, click **Unduh S&K (PDF)** (Download Terms), then attach the file in WhatsApp. The text comes straight from the [terms page](https://barabadminton.com/terms).
+4. To send the terms and conditions, type `/snk` in an empty WhatsApp Web message box. The PDF is attached right away, and you press send yourself. In the WhatsApp app, click **Unduh S&K (PDF)** (Download Terms) and attach the file. The text comes straight from the [terms page](https://barabadminton.com/terms).
 
 > [!NOTE]
 > Before your first invoice, enter the bank account number and holder once in **Pengaturan** (Settings) > **Rekening Invoice** (Invoice Account). They are stored encrypted in your browser. The screen shows only the last 4 digits, but the copied text contains the full number.

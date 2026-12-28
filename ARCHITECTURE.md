@@ -67,6 +67,8 @@ flowchart LR
 | [`lib.js`](bara-helper/lib.js) | Popup dan service worker | Pengambilan jadwal, penggabungan jam, enkripsi password |
 | [`update.js`](bara-helper/update.js) | Popup dan service worker | Pengecekan rilis terbaru di GitHub |
 | [`offscreen.js`](bara-helper/offscreen.js) | Offscreen document | Bunyi sebelum pengingat suara |
+| [`terms-file.js`](bara-helper/terms-file.js) | Content script | Berkas PDF S&K untuk jendela invoice dan `/snk` |
+| [`snk-content.js`](bara-helper/snk-content.js) | WhatsApp Web | Perintah `/snk`: melampirkan PDF S&K |
 | [`wa.js`](bara-helper/wa.js) | WhatsApp Web | Panel pemilih chat dan penempelan teks |
 | [`invoice.js`](bara-helper/invoice.js) | Content script | Pembacaan halaman dan penyusunan teks, tanpa akses jaringan |
 | [`terms-pdf.js`](bara-helper/terms-pdf.js) | Content script | Penyusunan PDF S&K, tanpa akses jaringan |
@@ -133,13 +135,13 @@ Jendela invoice memakai Shadow DOM supaya gayanya tidak bercampur dengan halaman
 - **Password dan rekening terenkripsi.** Keduanya dienkripsi dengan AES-GCM 256-bit. Kuncinya tidak dapat diekspor dari browser.
 - **Jeda setelah login gagal.** Login otomatis berhenti selama 10 menit, atau sampai password disimpan ulang, supaya akun tidak mudah terkunci.
 - **Data usaha tidak ada di kode.** Nomor rekening dan nama petugas diisi di Pengaturan dan hanya tersimpan di browser.
-- **Pesan tidak terkirim sendiri.** Di WhatsApp Web, extension hanya menempelkan teks.
+- **Pesan tidak terkirim sendiri.** Di WhatsApp Web, extension hanya menempelkan teks atau melampirkan PDF S&K.
 - **Pembaruan tidak terpasang sendiri.** `update.js` hanya membaca rilis publik lewat `api.github.com`, tanpa cookie atau data pengguna. Tautan unduhan hanya diterima dari repo ini. Browser tidak mengizinkan extension mengganti berkasnya sendiri, jadi petugas yang memuat versi barunya.
 
 | Izin | Alasan |
 | :-- | :-- |
 | `barabadminton.com` | Membaca jadwal dan menambahkan tombol invoice |
-| `web.whatsapp.com` | Menempelkan laporan ke chat |
+| `web.whatsapp.com` | Menempelkan laporan dan melampirkan PDF S&K ke chat |
 | `storage` | Menyimpan pengaturan |
 | `tabs`, `scripting` | Memakai tab admin dan WhatsApp yang sudah terbuka, serta login otomatis |
 | `alarms`, `notifications`, `tts`, `offscreen` | Pengingat, pengecekan versi, suara, dan bunyi |
