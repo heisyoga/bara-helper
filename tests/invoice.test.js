@@ -108,12 +108,3 @@ test('rekening kosong = error, bukan invoice tanpa rekening', () => {
   assert.throws(() => invoice.build(b, { number: '', name: '' }), /Rekening belum diisi/);
   assert.throws(() => invoice.build(b), /Rekening belum diisi/);
 });
-
-test('S&K: judul tebal, daftar, dan kata-kata tidak diubah', () => {
-  const items = [{ tag: 'h2', text: 'S&K' }, { tag: 'p', text: 'Pembuka:' }, { tag: 'h3', text: '1. Booking' },
-    { tag: 'li', text: 'Refund: Tidak ada' }, { tag: 'li', text: 'Hangus' }, { tag: 'h3', text: '2. Lain' }, { tag: 'p', text: 'Isi.' },
-    { tag: 'p', text: 'Maret 2026' }];
-  assert.equal(invoice.buildTerms(items, 'https://contoh/terms'),
-    '*S&K*\nPembuka:\n\n*1. Booking*\n- Refund: Tidak ada\n- Hangus\n\n*2. Lain*\nIsi.\n\nMaret 2026\n\nS&K di website: https://contoh/terms');
-  assert.throws(() => invoice.buildTerms([{ tag: 'h2', text: 'S&K' }], ''), /tidak terbaca/);
-});

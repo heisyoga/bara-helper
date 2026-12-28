@@ -69,6 +69,7 @@ flowchart LR
 | [`offscreen.js`](bara-helper/offscreen.js) | Offscreen document | Chime before a voice reminder |
 | [`wa.js`](bara-helper/wa.js) | WhatsApp Web | Chat picker panel and text pasting |
 | [`invoice.js`](bara-helper/invoice.js) | Content script | Page parsing and text composition, with no network access |
+| [`terms-pdf.js`](bara-helper/terms-pdf.js) | Content script | Terms PDF layout, no network access |
 | [`invoice-content.js`](bara-helper/invoice-content.js) | Content script | Button, page loading, and invoice window |
 | [`schedule-content.js`](bara-helper/schedule-content.js) | Content script | Admin note names on the Cek Jadwal page |
 

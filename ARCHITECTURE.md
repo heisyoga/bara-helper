@@ -69,6 +69,7 @@ flowchart LR
 | [`offscreen.js`](bara-helper/offscreen.js) | Offscreen document | Bunyi sebelum pengingat suara |
 | [`wa.js`](bara-helper/wa.js) | WhatsApp Web | Panel pemilih chat dan penempelan teks |
 | [`invoice.js`](bara-helper/invoice.js) | Content script | Pembacaan halaman dan penyusunan teks, tanpa akses jaringan |
+| [`terms-pdf.js`](bara-helper/terms-pdf.js) | Content script | Penyusunan PDF S&K, tanpa akses jaringan |
 | [`invoice-content.js`](bara-helper/invoice-content.js) | Content script | Tombol, pengambilan halaman, dan jendela invoice |
 | [`schedule-content.js`](bara-helper/schedule-content.js) | Content script | Nama dari Catatan Admin di halaman Cek Jadwal |
 

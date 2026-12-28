@@ -45,14 +45,44 @@
     return BaraInvoice.build(pages.map(BaraInvoice.parseDetail), account);
   }
 
+  /* The logo's white lettering turned black, on white paper; without it the PDF shows the name as text */
+  async function loadLogo() {
+    try {
+      const image = await createImageBitmap(await (await fetch(chrome.runtime.getURL('assets/lockup-dark.png'))).blob());
+      const canvas = new OffscreenCanvas(image.width, image.height);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const pixels = ctx.getImageData(0, 0, image.width, image.height);
+      const { data } = pixels;
+      for (let i = 0; i < data.length; i += 4) {
+        const rgb = [data[i], data[i + 1], data[i + 2]];
+        if (Math.max(...rgb) - Math.min(...rgb) < 60) data.fill(17, i, i + 3); // grey or white, not the red mark
+      }
+      ctx.putImageData(pixels, 0, 0);
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, image.width, image.height);
+      const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.95 });
+      return { jpeg: new Uint8Array(await blob.arrayBuffer()), width: image.width, height: image.height };
+    } catch (e) { return null; }
+  }
+
   /* Terms are read from the website, so customers always get the current version */
   let terms = null;
   function loadTerms() {
     if (!terms) {
-      terms = getPage(TERMS_URL).then((doc) => BaraInvoice.buildTerms(BaraInvoice.parseTerms(doc), TERMS_URL));
+      terms = Promise.all([getPage(TERMS_URL), loadLogo()]).then(([doc, logo]) =>
+        new Blob([BaraTermsPdf.build(BaraInvoice.parseTerms(doc), TERMS_URL, logo)], { type: 'application/pdf' }));
       terms.catch(() => { terms = null; }); // try again on the next click
     }
     return terms;
+  }
+  async function downloadTerms() {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await loadTerms());
+    link.download = 'Syarat dan Ketentuan Bara Badminton Hall.pdf';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
 
   /* ---------- result dialog (shadow DOM, same look as the extension popup) ---------- */
@@ -110,7 +140,7 @@
             <textarea spellcheck="false" aria-label="Teks invoice"></textarea>
             <p class="note"></p>
             <button class="copy" type="button">Salin Teks</button>
-            <button class="copy terms" type="button">Salin S&amp;K</button>
+            <button class="copy terms" type="button">Unduh S&amp;K (PDF)</button>
           </div>
         </div>
       </dialog>`;
@@ -140,13 +170,13 @@
     dialog.terms.addEventListener('click', async () => {
       dialog.terms.disabled = true;
       try {
-        await navigator.clipboard.writeText(await loadTerms());
-        dialog.terms.textContent = 'S&K tersalin';
+        await downloadTerms();
+        dialog.terms.textContent = 'S&K terunduh';
       } catch (e) {
         dialog.terms.textContent = 'Gagal, coba lagi';
       }
       dialog.terms.disabled = false;
-      setTimeout(() => { dialog.terms.textContent = 'Salin S&K'; }, 1400);
+      setTimeout(() => { dialog.terms.textContent = 'Unduh S&K (PDF)'; }, 1400);
     });
     return dialog;
   }
