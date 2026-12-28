@@ -104,6 +104,7 @@ Tab **Live Lapangan** menampilkan booking yang berlangsung, sisa waktunya, dan b
 1. Buka **Cek Jadwal**, lalu klik salah satu bookingan.
 2. Klik **Buat Invoice** di samping **Ubah Jadwal**.
 3. Isi nama di baris `Nama:`, lalu klik **Salin Teks**.
+4. Untuk mengirim syarat dan ketentuan, klik **Salin S&K**, lalu tempel sebagai pesan kedua. Isinya diambil langsung dari [halaman S&K](https://barabadminton.com/terms).
 
 > [!NOTE]
 > Sebelum invoice pertama, isi nomor rekening dan pemiliknya sekali di **Pengaturan** > **Rekening Invoice**. Data ini disimpan terenkripsi di browser Anda. Layar hanya menampilkan 4 digit terakhir, tetapi teks yang disalin memuat nomor lengkap.

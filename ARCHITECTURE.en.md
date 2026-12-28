@@ -124,7 +124,7 @@ The payment total is the sum of the **Total** values on the website, not a calcu
 The invoice window uses Shadow DOM so its styles do not mix with the admin page.
 
 > [!WARNING]
-> Invoices are read from the HTML of the reservation pages. If the website structure changes, update `parseDetail`, `groupUrl`, and `detailUrls` in `invoice.js`.
+> Invoices are read from the HTML of the reservation pages. If the website structure changes, update `parseDetail`, `groupUrl`, and `detailUrls` in `invoice.js`. The terms text is read from `/terms` by `parseTerms`.
 
 ## Security
 

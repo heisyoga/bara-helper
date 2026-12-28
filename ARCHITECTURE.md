@@ -124,7 +124,7 @@ Total pembayaran dijumlahkan dari nilai **Total** di website, bukan dihitung dar
 Jendela invoice memakai Shadow DOM supaya gayanya tidak bercampur dengan halaman admin.
 
 > [!WARNING]
-> Invoice membaca HTML halaman reservasi. Kalau struktur halaman website berubah, sesuaikan `parseDetail`, `groupUrl`, dan `detailUrls` di `invoice.js`.
+> Invoice membaca HTML halaman reservasi. Kalau struktur halaman website berubah, sesuaikan `parseDetail`, `groupUrl`, dan `detailUrls` di `invoice.js`. Teks S&K dibaca dari `/terms` oleh `parseTerms`.
 
 ## Keamanan
 

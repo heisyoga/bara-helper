@@ -3,6 +3,7 @@
    Read-only: only GET requests to barabadminton.com, nothing on the site is changed. */
 (() => {
   const BUTTON_ID = 'bara-invoice-btn';
+  const TERMS_URL = 'https://barabadminton.com/terms';
   if (document.getElementById(BUTTON_ID)) return;
   const editLink = document.querySelector('.admin-content a[href*="/admin/reservasi/edit-jadwal/"]');
   if (!editLink) return; // cancelled bookings have no schedule to invoice
@@ -44,6 +45,16 @@
     return BaraInvoice.build(pages.map(BaraInvoice.parseDetail), account);
   }
 
+  /* Terms are read from the website, so customers always get the current version */
+  let terms = null;
+  function loadTerms() {
+    if (!terms) {
+      terms = getPage(TERMS_URL).then((doc) => BaraInvoice.buildTerms(BaraInvoice.parseTerms(doc), TERMS_URL));
+      terms.catch(() => { terms = null; }); // try again on the next click
+    }
+    return terms;
+  }
+
   /* ---------- result dialog (shadow DOM, same look as the extension popup) ---------- */
   let dialog = null;
   function getDialog() {
@@ -81,6 +92,8 @@
                 font: 800 17px/1 "Barlow Condensed", "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .06em;
                 box-shadow: 0 10px 20px rgba(237,28,36,.22); cursor: pointer; }
         .copy:hover { background: #C8141B; }
+        .copy.terms { margin-top: 8px; border: 1px solid #D8DDE6; background: #fff; color: #0A0A0A; box-shadow: none; }
+        .copy.terms:hover { background: #F3F5F8; }
         button:focus-visible { outline: 2px solid #ED1C24; outline-offset: 2px; }
         .error { margin: 0; color: #C8141B; font-weight: 500; }
         [hidden] { display: none !important; }
@@ -97,12 +110,13 @@
             <textarea spellcheck="false" aria-label="Teks invoice"></textarea>
             <p class="note"></p>
             <button class="copy" type="button">Salin Teks</button>
+            <button class="copy terms" type="button">Salin S&amp;K</button>
           </div>
         </div>
       </dialog>`;
     document.body.appendChild(host);
     const $ = (s) => root.querySelector(s);
-    dialog = { el: $('dialog'), error: $('.error'), result: $('.result'), badge: $('.badge'), area: $('textarea'), note: $('.note'), copy: $('.copy') };
+    dialog = { el: $('dialog'), error: $('.error'), result: $('.result'), badge: $('.badge'), area: $('textarea'), note: $('.note'), copy: $('.copy'), terms: $('.terms') };
     $('.close').addEventListener('click', () => dialog.el.close());
     for (const type of ['copy', 'cut']) { // Cmd/Ctrl+C must carry the full number too
       dialog.area.addEventListener(type, (e) => {
@@ -123,6 +137,17 @@
       }
       setTimeout(() => { dialog.copy.textContent = 'Salin Teks'; }, 1400);
     });
+    dialog.terms.addEventListener('click', async () => {
+      dialog.terms.disabled = true;
+      try {
+        await navigator.clipboard.writeText(await loadTerms());
+        dialog.terms.textContent = 'S&K tersalin';
+      } catch (e) {
+        dialog.terms.textContent = 'Gagal, coba lagi';
+      }
+      dialog.terms.disabled = false;
+      setTimeout(() => { dialog.terms.textContent = 'Salin S&K'; }, 1400);
+    });
     return dialog;
   }
 
@@ -136,6 +161,7 @@
     if (inv.paid) notes.push('Booking ini sudah berstatus LUNAS.');
     if (inv.cancelled) notes.push(`${inv.cancelled} booking yang dibatalkan tidak dihitung.`);
     d.note.textContent = notes.join(' ');
+    loadTerms().catch(() => {}); // ready before the click; a failure shows on the button
     d.el.showModal();
     const caret = inv.text.indexOf('Nama: ') + 'Nama: '.length;
     d.area.focus();

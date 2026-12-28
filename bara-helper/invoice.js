@@ -79,6 +79,17 @@ const BaraInvoice = (() => {
     [...doc.querySelectorAll('.admin-content table a[href*="/admin/reservasi/detail/"]')].map((a) => a.getAttribute('href'))
   )];
 
+  /* Public terms page → [{ tag, text }] in page order */
+  function parseTerms(doc) {
+    const title = [...doc.querySelectorAll('h1, h2')].find((h) => /syarat\s*(&|dan)\s*ketentuan/i.test(text(h)));
+    const section = title && title.closest('section');
+    if (!section) return [];
+    return [...section.querySelectorAll('h2, h3, h4, p, li')]
+      .filter((el) => !(el.tagName === 'P' && el.closest('li')))
+      .map((el) => ({ tag: el.tagName.toLowerCase(), text: text(el) }))
+      .filter((item) => item.text);
+  }
+
   /* ---------- text ---------- */
   // [1] → "1", [1, 2] → "1 dan 2", [1, 2, 3] → "1, 2, dan 3"
   const joinDan = (a) => (a.length < 3 ? a.join(' dan ') : `${a.slice(0, -1).join(', ')}, dan ${a[a.length - 1]}`);
@@ -217,6 +228,20 @@ const BaraInvoice = (() => {
     };
   }
 
-  return { parseDetail, groupUrl, detailUrls, build };
+  /* parseTerms() result → WhatsApp message: bold headings, "- " lists, wording untouched */
+  function buildTerms(items, url) {
+    if (!items.some((i) => i.tag === 'li' || i.tag === 'p')) throw new Error('Isi S&K di website tidak terbaca.');
+    const out = [];
+    items.forEach((item, i) => {
+      if (item.tag === 'li') out.push(`- ${item.text}`);
+      else {
+        if (i && !(items[i - 1].tag[0] === 'h' && item.tag === 'p')) out.push('');
+        out.push(item.tag === 'p' ? item.text : `*${item.text}*`);
+      }
+    });
+    return [...out, '', `S&K di website: ${url}`].join('\n');
+  }
+
+  return { parseDetail, groupUrl, detailUrls, build, parseTerms, buildTerms };
 })();
 if (typeof module !== 'undefined') module.exports = BaraInvoice;
